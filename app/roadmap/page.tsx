@@ -9,12 +9,12 @@ import { RoadmapContent } from "@/app/components/studio/sections/RoadmapSection"
 export const metadata: Metadata = {
   title: "Roadmap | Mycelia Interactive LLC",
   description:
-    "Current status across completed, active, and scheduled work at Mycelia Interactive.",
+    "Current status across completed, priority, ongoing, and active work at Mycelia Interactive.",
   alternates: { canonical: "/roadmap" },
   openGraph: {
     title: "Roadmap | Mycelia Interactive LLC",
     description:
-      "Current status across completed, active, and scheduled work at Mycelia Interactive.",
+      "Current status across completed, priority, ongoing, and active work at Mycelia Interactive.",
     url: "https://www.myceliainteractive.com/roadmap",
   },
 };

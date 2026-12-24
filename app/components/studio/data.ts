@@ -59,28 +59,51 @@ export const ROADMAP_MILESTONES = [
       "Finished Act 1 vertical slice; Gemini Live Agent Challenge submission and gated public demo.",
   },
   {
-    title: "Mycelia Interactive website remodeling",
-    timeframe: "Active · Jun–Jul 2026",
+    title: "Liminal Sin",
+    timeframe: "Priority · 2027 implementation plan",
     detail:
-      "Current active work: company site redesign and liquid-glass atmosphere cutover.",
+      "Liminal Sin is the studio priority. The next implementation plan is set for 2027.",
+    priority: true,
+  },
+  {
+    title: "The S33k3r Transmission",
+    timeframe: "Ongoing series",
+    detail:
+      "An ongoing Mycelia Interactive series: ARG and FMV interactive music video work on a public platform.",
+    href: "https://www.thes33k3r.com",
+    external: true,
+    linkLabel: "Visit The S33k3r Transmission →",
+  },
+  {
+    title: "Website / studio operations",
+    timeframe: "Active",
+    detail:
+      "Company site, studio operations, and related production work.",
+  },
+  {
+    title: "KAIA",
+    timeframe: "Pre-production",
+    detail:
+      "Keep At It, Always remains in pre-production. No dated prototype schedule is published.",
+  },
+  {
+    title: "Altered Imagination Studios",
+    timeframe: "Active production",
+    detail:
+      "Daily AI video production under the Mycelia Interactive umbrella.",
   },
   {
     title: "Studio 25 Films",
-    timeframe: "Active · Jul 2026",
+    timeframe: "Active production",
     detail: "Active production work with Studio 25 Films.",
     href: "https://studio25films.com",
     external: true,
+    linkLabel: "Visit Studio 25 Films →",
   },
   {
     title: "Agentic project work",
-    timeframe: "Active · In progress",
+    timeframe: "Active",
     detail:
       "Ongoing development across agentic systems and related projects.",
-  },
-  {
-    title: "KAIA prototype",
-    timeframe: "Scheduled · Sep 2026",
-    detail:
-      "KAIA scheduled for production as a prototype in September 2026.",
   },
 ] as const;
