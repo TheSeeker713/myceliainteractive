@@ -27,7 +27,8 @@ export function HeroContent() {
           className="max-w-prose mx-auto text-[clamp(1rem,2.5vw,1.25rem)] text-[var(--color-studio-body-on-glass)]/78 leading-relaxed text-balance"
         >
           Immersive interactive entertainment where the audience participates.
-          Characters hear you. Stories respond in real time.
+          Characters hear you. Stories respond in real time. The S33k3r is a
+          Mycelia Interactive production and an ongoing series.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full relative z-10">
@@ -39,14 +40,14 @@ export function HeroContent() {
             Learn about Liminal Sin
           </Button>
           <Button
-            href="https://thes33k3r.com/bank"
+            href="https://www.thes33k3r.com"
             target="_blank"
             rel="noopener noreferrer"
             variant="secondary"
             size="lg"
             className="w-full sm:w-auto sm:min-w-[12rem] min-h-11 sm:min-h-12 border-white/25 bg-white/55 text-[var(--color-studio-text-on-glass)] backdrop-blur-md hover:bg-white/70"
           >
-            Play test The S33k3r prototype
+            Visit The S33k3r series
           </Button>
         </div>
       </div>

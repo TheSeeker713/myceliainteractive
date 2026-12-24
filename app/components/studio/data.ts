@@ -12,7 +12,7 @@ export const PROJECTS = [
     name: "The S33k3r Transmission",
     image: "/assets/images/S33k3r_Card.webp",
     description:
-      "A fully functional ARG and FMV interactive music video experience: a live demonstration of interactive entertainment on a public platform.",
+      "An ongoing Mycelia Interactive series: a fully functional ARG and FMV interactive music video experience on a public platform.",
     href: "https://www.thes33k3r.com",
     external: true,
   },
