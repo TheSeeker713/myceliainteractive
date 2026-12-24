@@ -45,7 +45,7 @@ export function HeroContent() {
             rel="noopener noreferrer"
             variant="secondary"
             size="lg"
-            className="w-full sm:w-auto sm:min-w-[12rem] min-h-11 sm:min-h-12 border-white/25 bg-white/55 text-[var(--color-studio-text-on-glass)] backdrop-blur-md hover:bg-white/70"
+            className="w-full sm:w-auto sm:min-w-[12rem] min-h-11 sm:min-h-12 border-[color:var(--theme-hero-secondary-border)] bg-[color:var(--theme-hero-secondary-bg)] text-[var(--color-studio-text-on-glass)] backdrop-blur-md hover:bg-[color:var(--theme-hero-secondary-bg-hover)]"
           >
             Visit The S33k3r series
           </Button>

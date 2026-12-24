@@ -536,6 +536,14 @@
 
 /* Keep real dimensions off-screen so Chromium does not throttle decode
    the way it can for 1×1 / opacity:0 / visibility:hidden video elements. */
+.mycelia-atmosphere-scrim {
+  background: var(--theme-atmosphere-scrim, transparent);
+}
+
+html[data-theme="dark"] .mycelia-onboarding-primary {
+  color: var(--studio-accent-fg);
+}
+
 .preview-flow-video-source {
   position: fixed;
   top: 0;

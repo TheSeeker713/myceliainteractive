@@ -84,7 +84,7 @@
 .mycelia-onboarding-primary {
   border: 0;
   background: var(--studio-accent);
-  color: #fff;
+  color: var(--studio-accent-fg);
 }
 
 .mycelia-onboarding-secondary {

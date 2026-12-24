@@ -49,6 +49,15 @@ function PosterFallback({
   );
 }
 
+function AtmosphereScrim() {
+  return (
+    <div
+      className="mycelia-atmosphere-scrim pointer-events-none fixed inset-0 z-0"
+      aria-hidden="true"
+    />
+  );
+}
+
 async function ensureVideoPlaying(video: HTMLVideoElement): Promise<boolean> {
   video.muted = true;
   video.defaultMuted = true;
@@ -354,17 +363,23 @@ export function MyceliaFlowAtmosphere({
 
   if (!mounted || mode === "static" || mode === "lite") {
     return (
-      <PosterFallback
-        animated={mounted && mode === "lite" && !pauseAtmosphere}
-      />
+      <>
+        <PosterFallback
+          animated={mounted && mode === "lite" && !pauseAtmosphere}
+        />
+        <AtmosphereScrim />
+      </>
     );
   }
 
   return (
-    <FullVideoAtmosphere
-      key="mycelia-flow-full"
-      onError={onError}
-      pauseAtmosphere={pauseAtmosphere}
-    />
+    <>
+      <FullVideoAtmosphere
+        key="mycelia-flow-full"
+        onError={onError}
+        pauseAtmosphere={pauseAtmosphere}
+      />
+      <AtmosphereScrim />
+    </>
   );
 }

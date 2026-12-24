@@ -70,3 +70,58 @@ describe("wcagContrast", () => {
     expect(relativeLuminance({ r: 0, g: 0, b: 0 })).toBeCloseTo(0, 5);
   });
 });
+
+function hex(value: string): { r: number; g: number; b: number } {
+  const raw = value.replace("#", "");
+  return {
+    r: Number.parseInt(raw.slice(0, 2), 16),
+    g: Number.parseInt(raw.slice(2, 4), 16),
+    b: Number.parseInt(raw.slice(4, 6), 16),
+  };
+}
+
+function flatten(
+  fg: { r: number; g: number; b: number; a: number },
+  bg: { r: number; g: number; b: number },
+) {
+  return flattenSrgbaOver(fg, bg);
+}
+
+describe("Darkside token contrast on worst-case white atmosphere", () => {
+  const white = { r: 255, g: 255, b: 255 };
+  const scrimmed = flatten({ r: 6, g: 10, b: 12, a: 0.5 }, white);
+  const glass = flatten({ r: 28, g: 52, b: 58, a: 0.85 }, scrimmed);
+  const studioCard = flatten({ r: 22, g: 32, b: 36, a: 0.88 }, scrimmed);
+
+  const samples: Array<[string, { r: number; g: number; b: number }, typeof glass]> =
+    [
+      ["body", hex("#d7e2df"), glass],
+      ["muted", hex("#c5d2cf"), glass],
+      ["kicker", hex("#9ad4e0"), glass],
+      ["link", hex("#8fd0de"), glass],
+      ["studio body", hex("#e6ecea"), studioCard],
+      ["hero body", flatten({ ...hex("#c8d4d1"), a: 0.78 }, glass), glass],
+    ];
+
+  for (const [name, fg, bg] of samples) {
+    it(`keeps Darkside ${name} at WCAG AA 4.5:1`, () => {
+      const verdict = evaluateAa(contrastRatio(fg, bg), false);
+      expect(verdict.passesAa).toBe(true);
+      expect(verdict.ratio).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  it("keeps Darkside primary button text at WCAG AA 4.5:1", () => {
+    const verdict = evaluateAa(
+      contrastRatio(hex("#0c1214"), hex("#8fd0de")),
+      false,
+    );
+    expect(verdict.passesAa).toBe(true);
+  });
+
+  it("keeps Darkside hero primary text readable on translucent accent", () => {
+    const buttonFill = flatten({ ...hex("#8fd0de"), a: 0.85 }, glass);
+    const verdict = evaluateAa(contrastRatio(hex("#0c1214"), buttonFill), false);
+    expect(verdict.passesAa).toBe(true);
+  });
+});
