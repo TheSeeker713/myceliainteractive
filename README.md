@@ -108,7 +108,6 @@ npm run deploy:dry-run
 | `/ls/game` | Closed prototype gate — request access (not playable) |
 | `/ls/play` | Private play entry — requires `?access=token` issued by team |
 | `/ls/privacy` | Liminal Sin privacy policy |
-| `/ls/judges` | Legacy deep-link easter egg — insult page, then client redirect to `/ls` |
 | `/roadmap` | Company roadmap |
 | `/vision` | 10-year vision |
 | `/team` | Team |
