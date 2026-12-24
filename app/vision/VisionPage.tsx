@@ -30,9 +30,9 @@ export function VisionPage() {
         <p className="liquid-glass-body text-studio-text-muted leading-relaxed">
           This page describes an aspirational, proposed future direction. It is{" "}
           <strong className="text-studio-text">not</strong> part of the near-term
-          MVP or 24-month roadmap. For current milestones, see the{" "}
+          roadmap. For current milestones, see the{" "}
           <Link href="/roadmap" className="text-studio-accent hover:underline">
-            MVP Roadmap
+            Roadmap
           </Link>
           .
         </p>
@@ -46,10 +46,9 @@ export function VisionPage() {
           <p>
             Mycelia Interactive is building live AI interactive narrative and
             agentic systems, where audience voice, vision, and behavior reshape
-            story in real time. Liminal Sin demonstrates multi-agent
-            architecture; KAIA is a project tailored to full spectrum
-            neurodivergent user base. More info on KAIA will be available this
-            fall.
+            story in real time. Liminal Sin is the 2027 priority. The S33k3r
+            Transmission is an ongoing Mycelia Interactive series. KAIA remains
+            in pre-production for a full-spectrum neurodivergent user base.
           </p>
           <p>
             Entertainment is where we put those systems to work: low-latency
@@ -63,13 +62,8 @@ export function VisionPage() {
         <h2 className="font-semibold text-studio-text mb-4">The Horizon</h2>
         <div className="rounded-xl border border-[color:var(--theme-inner-card-border)] bg-[color:var(--theme-inner-card-bg)] p-6 max-w-2xl">
           <p className="liquid-glass-body text-studio-text-muted leading-relaxed">
-            The 10-year plan is currently undergoing extensive revision.
-          </p>
-          <p
-            data-lg-kicker
-            className="mt-4 liquid-glass-kicker text-studio-accent"
-          >
-            Coming soon
+            The 10-year plan is currently undergoing extensive revision. This
+            page stays aspirational while that horizon is rewritten.
           </p>
         </div>
       </LiquidGlassSurface>
@@ -78,7 +72,7 @@ export function VisionPage() {
         <h2 className="font-semibold text-studio-text mb-4">Connect</h2>
         <div className="flex flex-col sm:flex-row gap-3">
           <Button href="/roadmap" variant="secondary">
-            View MVP Roadmap
+            View Roadmap
           </Button>
           <Button href="mailto:contact@myceliainteractive.com">
             Contact Us
