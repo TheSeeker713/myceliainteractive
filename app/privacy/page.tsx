@@ -49,8 +49,8 @@ export default function CompanyPrivacyPage() {
             </h2>
             <p>
               This policy describes how Mycelia Interactive LLC collects and
-              uses information when you visit our public website, request
-              prototype access, or contact us by email.
+              uses information when you visit our public website or contact us
+              by email.
             </p>
           </section>
 
@@ -60,8 +60,9 @@ export default function CompanyPrivacyPage() {
             </h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong className="text-studio-text">Access requests:</strong>{" "}
-                name and email submitted through the Liminal Sin request form.
+                <strong className="text-studio-text">Earlier prototype records:</strong>{" "}
+                names and emails submitted before the public request form closed
+                remain stored until they are deleted.
               </li>
               <li>
                 <strong className="text-studio-text">Email correspondence:</strong>{" "}
@@ -80,8 +81,8 @@ export default function CompanyPrivacyPage() {
               How we use information
             </h2>
             <ul className="list-disc pl-6 space-y-2">
-              <li>Review and respond to access requests and inquiries.</li>
-              <li>Issue and manage private prototype play links.</li>
+              <li>Respond to inquiries.</li>
+              <li>Manage private prototype play links that were already issued.</li>
               <li>Maintain site security, abuse prevention, and reliability.</li>
             </ul>
           </section>

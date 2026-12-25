@@ -9,9 +9,11 @@ function read(rel: string) {
 describe("step 8 layout", () => {
   it("shows /ls key art as full-width 16:9 on mobile and desktop", () => {
     const hero = read("app/ls/LiminalSinHero.tsx");
+    const video = read("app/ls/LiminalSinPrototypeVideo.tsx");
     expect(hero).not.toContain("MobileCardImage");
-    expect(hero).toContain("aspect-video w-full");
     expect(hero).not.toContain("max-md:hidden");
+    expect(video).toContain("aspect-video w-full");
+    expect(`${hero}\n${video}`).toContain("aspect-video w-full");
   });
 
   it("adds sticky-footer clearance on /roadmap and the /ls stage", () => {

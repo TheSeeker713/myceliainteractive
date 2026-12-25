@@ -2,7 +2,6 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import { GameClient } from "../game/GameClient";
 
 type ValidateResult =
@@ -55,18 +54,7 @@ function PlayContent() {
             Invalid or expired link
           </h1>
           <p className="mt-4 text-studio-text-muted leading-relaxed">
-            This access link is invalid or has expired. Request access at{" "}
-            <a
-              href="mailto:contact@myceliainteractive.com"
-              className="text-studio-accent hover:underline"
-            >
-              contact@myceliainteractive.com
-            </a>{" "}
-            or through the{" "}
-            <Link href="/ls#access" className="text-studio-accent hover:underline">
-              request form
-            </Link>
-            .
+            This link is invalid or has expired.
           </p>
         </div>
       </div>

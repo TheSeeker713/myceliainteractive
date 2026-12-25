@@ -4,7 +4,7 @@ export const PROJECTS = [
     featured: true,
     image: "/assets/images/Liminal_Sin_Title.jpg",
     description:
-      "A psychological interactive experience built around a real-time AI trust and response system. No fixed narrative paths. Characters react to what you actually do. Vertical slice prototype submitted to the Gemini Live Agent Challenge 2026.",
+      "An interactive TV series with live agentic NPCs, planned for Unity Engine first. Episode 1 is in pre-production. The page also has the early 2026 prototype from the Gemini Live Agent Challenge.",
     href: "/ls",
     external: false,
   },
@@ -56,13 +56,13 @@ export const ROADMAP_MILESTONES = [
     title: "Liminal Sin vertical slice",
     timeframe: "Completed · Jan 2026",
     detail:
-      "Finished Act 1 vertical slice; Gemini Live Agent Challenge submission and gated public demo.",
+      "Finished Act 1 vertical slice and submitted it to the Gemini Live Agent Challenge 2026.",
   },
   {
     title: "Liminal Sin",
     timeframe: "Priority · 2027 implementation plan",
     detail:
-      "Liminal Sin is the studio priority. The next implementation plan is set for 2027.",
+      "The new Liminal Sin is an interactive TV series with live agentic NPCs, and Episode 1 is in pre-production. It is planned for Unity Engine first, with a possible switch to Unreal Engine if proper funding, such as an Epic MegaGrant, is secured. You control it with your voice, a keyboard and mouse, or a video-game controller.",
     priority: true,
   },
   {

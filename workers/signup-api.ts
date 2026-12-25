@@ -11,12 +11,6 @@ export interface Env {
   ASSETS: Fetcher;
 }
 
-interface SignupBody {
-  name: string;
-  email: string;
-  type: "access_request";
-}
-
 interface GrantBody {
   email: string;
   expiresInDays?: number;
@@ -29,8 +23,6 @@ interface RevokeBody {
 const SITE_ORIGIN = "https://www.myceliainteractive.com";
 const DEFAULT_EXPIRES_DAYS = 14;
 const MAX_EXPIRES_DAYS = 30;
-const RATE_LIMIT_PER_HOUR = 3;
-
 const ACCESS_TOKENS_DDL = `CREATE TABLE IF NOT EXISTS access_tokens (
   token TEXT PRIMARY KEY,
   email TEXT NOT NULL,
@@ -39,13 +31,6 @@ const ACCESS_TOKENS_DDL = `CREATE TABLE IF NOT EXISTS access_tokens (
   created_at INTEGER NOT NULL,
   used_at INTEGER,
   revoked INTEGER DEFAULT 0
-)`;
-
-const RATE_LIMITS_DDL = `CREATE TABLE IF NOT EXISTS signup_rate_limits (
-  ip TEXT NOT NULL,
-  hour_bucket TEXT NOT NULL,
-  count INTEGER NOT NULL DEFAULT 0,
-  PRIMARY KEY (ip, hour_bucket)
 )`;
 
 async function ensureSignupsSchema(db: D1Database): Promise<void> {
@@ -68,47 +53,6 @@ async function ensureSignupsSchema(db: D1Database): Promise<void> {
   await db
     .prepare("UPDATE signups SET status = 'pending' WHERE status IS NULL")
     .run();
-}
-
-async function ensureRateLimitsTable(db: D1Database): Promise<void> {
-  await db.prepare(RATE_LIMITS_DDL).run();
-}
-
-async function checkSignupRateLimit(
-  db: D1Database,
-  ip: string,
-): Promise<boolean> {
-  await ensureRateLimitsTable(db);
-  const hourBucket = new Date().toISOString().slice(0, 13);
-
-  const row = await db
-    .prepare(
-      "SELECT count FROM signup_rate_limits WHERE ip = ? AND hour_bucket = ?",
-    )
-    .bind(ip, hourBucket)
-    .first<{ count: number }>();
-
-  if (row && row.count >= RATE_LIMIT_PER_HOUR) {
-    return false;
-  }
-
-  if (row) {
-    await db
-      .prepare(
-        "UPDATE signup_rate_limits SET count = count + 1 WHERE ip = ? AND hour_bucket = ?",
-      )
-      .bind(ip, hourBucket)
-      .run();
-  } else {
-    await db
-      .prepare(
-        "INSERT INTO signup_rate_limits (ip, hour_bucket, count) VALUES (?, ?, 1)",
-      )
-      .bind(ip, hourBucket)
-      .run();
-  }
-
-  return true;
 }
 
 function requireAdmin(request: Request, env: Env): boolean {
@@ -141,26 +85,6 @@ async function sendBrevo(
     throw new Error(`Brevo error ${res.status}: ${text}`);
   }
 }
-
-const EMAIL1_HTML = (name: string) => `
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#fafaf8;font-family:system-ui,sans-serif;color:#171717;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:40px auto;background:#ffffff;border:1px solid rgba(0,0,0,0.08);border-radius:12px;">
-    <tr><td style="padding:32px 40px;">
-      <p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#5c5c5c;margin:0 0 20px;">Liminal Sin — Access Request Received</p>
-      <h1 style="font-size:22px;font-weight:600;color:#171717;margin:0 0 16px;">Thank you, ${escapeHtml(name)}</h1>
-      <p style="font-size:14px;color:#5c5c5c;line-height:1.7;margin:0 0 24px;">
-        Your prototype access request has been received. If approved, you will receive a private play link within 24 hours.
-      </p>
-      <p style="font-size:12px;color:#5c5c5c;margin:0;">
-        Mycelia Interactive LLC · This message was sent because you requested access.
-      </p>
-    </td></tr>
-  </table>
-</body>
-</html>`;
 
 const EMAIL2_HTML = (
   name: string,
@@ -201,15 +125,6 @@ const EMAIL2_HTML = (
 </body>
 </html>`;
 
-async function sendEmail1(env: Env, to: string, name: string): Promise<void> {
-  await sendBrevo(
-    env.BREVO_API_KEY,
-    to,
-    "Access Request Received — Liminal Sin Prototype",
-    EMAIL1_HTML(name),
-  );
-}
-
 async function sendEmail2(
   env: Env,
   to: string,
@@ -225,90 +140,11 @@ async function sendEmail2(
   );
 }
 
-async function handleSignup(request: Request, env: Env): Promise<Response> {
-  const contentType = request.headers.get("content-type") ?? "";
-  if (!contentType.includes("application/json")) {
-    return Response.json(
-      { error: "Expected application/json" },
-      { status: 415 },
-    );
-  }
-
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ error: "Invalid JSON" }, { status: 400 });
-  }
-
-  const { name, email, type } = body as Partial<SignupBody>;
-
-  if (
-    typeof name !== "string" ||
-    typeof email !== "string" ||
-    type !== "access_request"
-  ) {
-    return Response.json({ error: "Invalid request body" }, { status: 400 });
-  }
-
-  const trimmedName = name.trim().slice(0, 120);
-  const trimmedEmail = email.trim().toLowerCase().slice(0, 254);
-
-  if (!trimmedEmail.includes("@") || !trimmedEmail.includes(".")) {
-    return Response.json({ error: "Invalid email" }, { status: 400 });
-  }
-
-  if (trimmedName.length === 0) {
-    return Response.json({ error: "Name is required" }, { status: 400 });
-  }
-
-  const clientIp =
-    request.headers.get("CF-Connecting-IP") ??
-    request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ??
-    "unknown";
-
-  await ensureSignupsSchema(env.liminal_sin_signups);
-
-  const allowed = await checkSignupRateLimit(
-    env.liminal_sin_signups,
-    clientIp.slice(0, 64),
+async function handleSignup(): Promise<Response> {
+  return Response.json(
+    { error: "Public prototype access requests are closed." },
+    { status: 410 },
   );
-  if (!allowed) {
-    return Response.json(
-      { error: "Too many requests. Please try again later." },
-      { status: 429 },
-    );
-  }
-
-  try {
-    await env.liminal_sin_signups
-      .prepare(
-        "INSERT INTO signups (name, email, type, created_at, status) VALUES (?, ?, ?, ?, 'pending')",
-      )
-      .bind(trimmedName, trimmedEmail, type, new Date().toISOString())
-      .run();
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (msg.includes("UNIQUE") || msg.includes("unique")) {
-      return Response.json(
-        { error: "This email is already registered." },
-        { status: 409 },
-      );
-    }
-    return Response.json({ error: "Database error" }, { status: 500 });
-  }
-
-  try {
-    await sendEmail1(env, trimmedEmail, trimmedName);
-    await env.liminal_sin_signups
-      .prepare("UPDATE signups SET email1_sent = 1 WHERE email = ?")
-      .bind(trimmedEmail)
-      .run();
-  } catch (err) {
-    console.error("[Email1 failed]", String(err));
-  }
-
-  return Response.json({ ok: true }, { status: 201 });
 }
 
 async function ensureAccessTokensTable(db: D1Database): Promise<void> {
@@ -601,16 +437,37 @@ async function retryFailedAccessEmails(env: Env): Promise<void> {
   }
 }
 
+function canonicalRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  const forwardedProto = request.headers.get("x-forwarded-proto");
+  const isHttp = url.protocol === "http:" || forwardedProto === "http";
+  const isApex = url.hostname === "myceliainteractive.com";
+  if (!isHttp && !isApex) return null;
+  url.protocol = "https:";
+  url.hostname = "www.myceliainteractive.com";
+  return Response.redirect(url.toString(), 301);
+}
+
+function withStaticCacheHeaders(request: Request, response: Response): Response {
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/_next/static/")) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 async function handleRequest(request: Request, env: Env): Promise<Response> {
+  const redirected = canonicalRedirect(request);
+  if (redirected) return redirected;
+
   const url = new URL(request.url);
 
-  if (url.hostname === "myceliainteractive.com") {
-    url.hostname = "www.myceliainteractive.com";
-    return Response.redirect(url.toString(), 301);
-  }
-
   if (url.pathname === "/api/signup" && request.method === "POST") {
-    return handleSignup(request, env);
+    return handleSignup();
   }
   if (url.pathname === "/api/signup") {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
@@ -651,7 +508,8 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
   }
 
-  return env.ASSETS.fetch(request);
+  const assetResponse = await env.ASSETS.fetch(request);
+  return withStaticCacheHeaders(request, assetResponse);
 }
 
 // Security headers applied uniformly to every response leaving this Worker.

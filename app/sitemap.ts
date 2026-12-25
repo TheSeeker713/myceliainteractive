@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/team`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/contact`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${BASE}/ls`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${BASE}/ls/game`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/ls/privacy`, lastModified, changeFrequency: "yearly", priority: 0.4 },
     { url: `${BASE}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.5 },
   ];

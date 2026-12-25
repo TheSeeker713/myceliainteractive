@@ -115,12 +115,17 @@ void main() {
   color += vec3(0.9, 0.55, 0.18) * glowMask * (0.06 + scrollEnergy * 0.08);
   color *= 1.0 + energy * 0.1;
 
+  // Subtle filmic curve: lift shadows slightly and keep highlights from clipping.
+  color = color / (color + vec3(0.85));
+  color = pow(max(color, vec3(0.0)), vec3(0.96));
+  color *= vec3(1.02, 1.0, 0.98);
+
   float vignette = smoothstep(
-    1.15,
-    0.2,
-    length((screenUv - 0.5) * vec2(aspect * 0.8, 1.0))
+    1.22,
+    0.18,
+    length((screenUv - 0.5) * vec2(aspect * 0.82, 1.0))
   );
-  color *= 0.88 + vignette * 0.12;
+  color *= 0.82 + vignette * 0.18;
   outColor = vec4(color, 1.0);
 }
 `;
