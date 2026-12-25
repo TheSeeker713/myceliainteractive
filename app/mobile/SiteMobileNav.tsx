@@ -6,6 +6,7 @@ import {
   Layers,
   Mail,
   Milestone,
+  Network,
   Radio,
   Sparkles,
   Telescope,
@@ -23,6 +24,7 @@ export type PrimaryNavItem =
 export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
   { label: "Projects", href: "/#projects" },
   { label: "Liminal Sin", href: "/ls" },
+  { label: "Channels", href: "/channels" },
   { label: "Roadmap", href: "/roadmap" },
   { label: "10-Year Vision", href: "/vision" },
   { label: "Team", href: "/team" },
@@ -38,6 +40,7 @@ export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
 const DESKTOP_NAV_ICONS: Record<string, LucideIcon> = {
   Projects: Layers,
   "Liminal Sin": Sparkles,
+  Channels: Network,
   Roadmap: Milestone,
   "10-Year Vision": Telescope,
   Team: Users,

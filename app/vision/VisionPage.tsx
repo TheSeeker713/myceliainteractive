@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   LiquidGlassPage,
   LiquidGlassSurface,
@@ -15,26 +14,11 @@ export function VisionPage() {
           Long-term direction
         </p>
         <h1 className="font-semibold tracking-tight text-studio-text max-w-3xl">
-          10-Year North Star Horizon
+          Our 10-Year Vision
         </h1>
         <p className="mt-6 liquid-glass-body text-studio-text-muted max-w-2xl leading-relaxed">
-          An aspirational view of where Mycelia Interactive could grow, grounded
+          Where Mycelia Interactive is headed over the next 10 years, grounded
           in the real-time AI systems we are building today.
-        </p>
-      </LiquidGlassSurface>
-
-      <LiquidGlassSurface variant="cover">
-        <p data-lg-kicker className="liquid-glass-kicker text-studio-accent mb-2">
-          Important
-        </p>
-        <p className="liquid-glass-body text-studio-text-muted leading-relaxed">
-          This page describes an aspirational, proposed future direction. It is{" "}
-          <strong className="text-studio-text">not</strong> part of the near-term
-          roadmap. For current milestones, see the{" "}
-          <Link href="/roadmap" className="text-studio-accent hover:underline">
-            Roadmap
-          </Link>
-          .
         </p>
       </LiquidGlassSurface>
 
@@ -51,6 +35,12 @@ export function VisionPage() {
             in pre-production for a full-spectrum neurodivergent user base.
           </p>
           <p>
+            Altered Imagination Studios produces daily AI video. Studio 25 Films
+            makes non-AI films and documentaries. The Adventures of Lint is one
+            of our story projects. DigiArtifact brings our characters, stories,
+            and products together in one website and marketplace.
+          </p>
+          <p>
             Entertainment is where we put those systems to work: low-latency
             inference, generative media orchestration, and human-centered agent
             design in live, participatory experiences.
@@ -62,8 +52,8 @@ export function VisionPage() {
         <h2 className="font-semibold text-studio-text mb-4">The Horizon</h2>
         <div className="rounded-xl border border-[color:var(--theme-inner-card-border)] bg-[color:var(--theme-inner-card-bg)] p-6 max-w-2xl">
           <p className="liquid-glass-body text-studio-text-muted leading-relaxed">
-            The 10-year plan is currently undergoing extensive revision. This
-            page stays aspirational while that horizon is rewritten.
+            The 10-year plan is being revised. This page describes where Mycelia
+            Interactive is headed over the next 10 years.
           </p>
         </div>
       </LiquidGlassSurface>

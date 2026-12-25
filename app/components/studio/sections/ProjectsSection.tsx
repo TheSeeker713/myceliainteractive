@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { PROJECTS } from "@/app/components/studio/data";
+import { Button } from "@/app/components/studio/Button";
 import { SceneCard } from "@/app/components/studio/SceneCard";
 import {
   MobileCardImage,
@@ -17,7 +17,7 @@ function ProjectMedia({ project }: { project: ProjectItem }) {
       <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-[color:var(--theme-inner-card-border)] bg-black/20">
         <video
           src={project.video}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
           muted
           loop
           playsInline
@@ -30,13 +30,20 @@ function ProjectMedia({ project }: { project: ProjectItem }) {
   }
 
   if ("image" in project && project.image) {
+    const portrait = project.image.includes("S33k3r");
     return (
-      <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-[color:var(--theme-inner-card-border)]">
+      <div
+        className={
+          portrait
+            ? "relative mx-auto aspect-[2/3] w-full max-w-sm rounded-lg overflow-hidden border border-[color:var(--theme-inner-card-border)] bg-black/10"
+            : "relative aspect-video w-full rounded-lg overflow-hidden border border-[color:var(--theme-inner-card-border)] bg-black/10"
+        }
+      >
         <Image
           src={project.image}
           alt={project.name}
           fill
-          className="object-cover"
+          className="object-contain"
           sizes="(max-width: 768px) 100vw, 896px"
         />
       </div>
@@ -49,7 +56,11 @@ function ProjectMedia({ project }: { project: ProjectItem }) {
 function ProjectMobileMedia({ project }: { project: ProjectItem }) {
   if ("video" in project && project.video) {
     return (
-      <MobileCardVideoThumb src={project.video} label={project.name} />
+      <MobileCardVideoThumb
+        src={project.video}
+        label={project.name}
+        layout="artwork"
+      />
     );
   }
   if ("image" in project && project.image) {
@@ -57,11 +68,47 @@ function ProjectMobileMedia({ project }: { project: ProjectItem }) {
       <MobileCardImage
         src={project.image}
         alt={project.name}
-        objectFit="cover"
+        objectFit="contain"
+        layout="artwork"
       />
     );
   }
   return null;
+}
+
+function ProjectLink({ project }: { project: ProjectItem }) {
+  if (!project.href) {
+    return (
+      <p
+        data-lg-kicker
+        className="mt-4 liquid-glass-kicker text-studio-text-muted"
+      >
+        Pre-production
+      </p>
+    );
+  }
+
+  const label =
+    "linkLabel" in project ? project.linkLabel : "Visit project";
+
+  if (project.external) {
+    return (
+      <Button
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative z-10 mt-4 pointer-events-auto"
+      >
+        {label}
+      </Button>
+    );
+  }
+
+  return (
+    <Button href={project.href} className="relative z-10 mt-4 pointer-events-auto">
+      {label}
+    </Button>
+  );
 }
 
 export function ProjectSceneContent({ project }: { project: ProjectItem }) {
@@ -81,32 +128,7 @@ export function ProjectSceneContent({ project }: { project: ProjectItem }) {
         <p className="mt-3 liquid-glass-body text-studio-text-muted leading-relaxed">
           {project.description}
         </p>
-        {project.href ? (
-          project.external ? (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-block text-sm font-medium text-studio-accent hover:underline"
-            >
-              Visit project →
-            </a>
-          ) : (
-            <Link
-              href={project.href}
-              className="mt-4 inline-block text-sm font-medium text-studio-accent hover:underline"
-            >
-              View project →
-            </Link>
-          )
-        ) : (
-          <p
-            data-lg-kicker
-            className="mt-4 liquid-glass-kicker text-studio-text-muted"
-          >
-            Pre-production
-          </p>
-        )}
+        <ProjectLink project={project} />
       </div>
     </SceneCard>
   );

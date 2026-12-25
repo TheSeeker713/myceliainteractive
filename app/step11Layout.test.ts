@@ -17,12 +17,13 @@ describe("step 11 UI polish", () => {
     expect(glass).toContain(".mycelia-stage-overflow-cue");
   });
 
-  it("covers S33k3r artwork instead of leaving grey sidebars", () => {
+  it("shows full project artwork without cropping title cards", () => {
     const projects = read("app/components/studio/sections/ProjectsSection.tsx");
-    expect(projects).toContain('className="object-cover"');
-    expect(projects).toContain('objectFit="cover"');
-    expect(projects).not.toContain("object-contain");
-    expect(projects).not.toContain("bg-black/15");
+    expect(projects).toContain('className="object-contain"');
+    expect(projects).toContain('objectFit="contain"');
+    expect(projects).toContain('layout="artwork"');
+    expect(projects).toContain("aspect-video");
+    expect(projects).not.toContain('objectFit="cover"');
   });
 
   it("keeps homepage mobile swipe controls off card text", () => {

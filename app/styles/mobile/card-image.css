@@ -42,6 +42,20 @@
   background: rgba(0, 0, 0, 0.12);
 }
 
+/* Project artwork: full card width, native aspect, no cropped edges. */
+.mycelia-mobile-card-image--artwork {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.mycelia-mobile-card-image--artwork img,
+.mycelia-mobile-card-image--artwork video {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
 /* Lightbox — visualViewport pinning applied inline (same pattern as a11y sheet). */
 .mycelia-mobile-card-lightbox-root {
   position: fixed;

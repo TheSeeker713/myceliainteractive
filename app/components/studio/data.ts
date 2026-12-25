@@ -7,6 +7,7 @@ export const PROJECTS = [
       "An interactive TV series with live agentic NPCs, planned for Unity Engine first. Episode 1 is in pre-production. The page also has the early 2026 prototype from the Gemini Live Agent Challenge.",
     href: "/ls",
     external: false,
+    linkLabel: "View Liminal Sin",
   },
   {
     name: "The S33k3r Transmission",
@@ -15,6 +16,7 @@ export const PROJECTS = [
       "An ongoing Mycelia Interactive series: a fully functional ARG and FMV interactive music video experience on a public platform.",
     href: "https://www.thes33k3r.com",
     external: true,
+    linkLabel: "Visit The S33k3r",
   },
   {
     name: "KAIA",
@@ -29,8 +31,37 @@ export const PROJECTS = [
     video: "/assets/video/ais_clip.webm",
     description:
       "A daily AI video content brand operating under the Mycelia Interactive umbrella: production output and live pipeline development for AI video generation.",
-    href: null,
-    external: false,
+    href: "https://www.facebook.com/alteredimaginationstudios/",
+    external: true,
+    linkLabel: "Visit on Facebook",
+  },
+] as const;
+
+export const CHANNELS = [
+  {
+    name: "Altered Imagination Studios",
+    description: "Daily AI video and visual production branch.",
+    href: "https://www.facebook.com/alteredimaginationstudios/",
+    linkLabel: "Visit on Facebook",
+  },
+  {
+    name: "Studio 25 Films",
+    description: "Non-AI film and documentary production company.",
+    href: "https://studio25films.com",
+    linkLabel: "Visit Studio 25 Films",
+  },
+  {
+    name: "DigiArtifact",
+    description:
+      "Website and marketplace bringing together Mycelia Interactive's characters, stories, and products.",
+    href: "https://www.digiartifact.com",
+    linkLabel: "Visit DigiArtifact",
+  },
+  {
+    name: "The S33k3r",
+    description: "Ongoing ARG and FMV interactive series.",
+    href: "https://www.thes33k3r.com",
+    linkLabel: "Visit The S33k3r",
   },
 ] as const;
 
@@ -91,6 +122,9 @@ export const ROADMAP_MILESTONES = [
     timeframe: "Active production",
     detail:
       "Daily AI video production under the Mycelia Interactive umbrella.",
+    href: "https://www.facebook.com/alteredimaginationstudios/",
+    external: true,
+    linkLabel: "Visit on Facebook →",
   },
   {
     title: "Studio 25 Films",

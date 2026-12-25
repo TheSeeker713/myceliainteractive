@@ -39,7 +39,7 @@ export function MissionContent() {
           href="/vision"
           className="text-studio-accent hover:underline font-medium"
         >
-          Explore our 10-year north star horizon →
+          Explore our 10-Year Vision
         </Link>
       </p>
     </SceneCard>

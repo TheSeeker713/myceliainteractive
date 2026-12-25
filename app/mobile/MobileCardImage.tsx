@@ -21,12 +21,15 @@ type MobileCardImageProps = {
   alt: string;
   /** Default cover — use contain for full artwork (e.g. S33k3r). */
   objectFit?: "cover" | "contain";
+  /** Compact thumbnail, or full-width artwork with the native aspect ratio. */
+  layout?: "thumb" | "artwork";
   className?: string;
 };
 
 type MobileCardVideoThumbProps = {
   src: string;
   label: string;
+  layout?: "thumb" | "artwork";
   className?: string;
 };
 
@@ -149,20 +152,25 @@ function MobileCardImageInner({
   src,
   alt,
   objectFit = "cover",
+  layout = "thumb",
   className = "",
 }: MobileCardImageProps) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
 
   const fitClass =
-    objectFit === "contain" ? " mycelia-mobile-card-image--contain" : "";
+    objectFit === "contain" || layout === "artwork"
+      ? " mycelia-mobile-card-image--contain"
+      : "";
+  const layoutClass =
+    layout === "artwork" ? " mycelia-mobile-card-image--artwork" : "";
   const extra = className ? ` ${className}` : "";
 
   return (
     <>
       <button
         type="button"
-        className={`mycelia-mobile-card-image md:hidden${fitClass}${extra}`}
+        className={`mycelia-mobile-card-image md:hidden${fitClass}${layoutClass}${extra}`}
         data-card-media=""
         aria-label={alt ? `Expand ${alt}` : "Expand image"}
         onClick={() => runMobileSafe("card-image-open", () => setOpen(true))}
@@ -209,11 +217,16 @@ export function MobileCardVideoThumb(props: MobileCardVideoThumbProps) {
 function MobileCardVideoThumbInner({
   src,
   label,
+  layout = "thumb",
   className = "",
 }: MobileCardVideoThumbProps) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const extra = className ? ` ${className}` : "";
+  const layoutClass =
+    layout === "artwork"
+      ? " mycelia-mobile-card-image--artwork mycelia-mobile-card-image--contain"
+      : "";
 
   const openLightbox = () =>
     runMobileSafe("card-video-open", () => setOpen(true));
@@ -223,7 +236,7 @@ function MobileCardVideoThumbInner({
       <div
         role="button"
         tabIndex={0}
-        className={`mycelia-mobile-card-image md:hidden${extra}`}
+        className={`mycelia-mobile-card-image md:hidden${layoutClass}${extra}`}
         data-card-media=""
         aria-label={`Expand ${label}`}
         onClick={openLightbox}
