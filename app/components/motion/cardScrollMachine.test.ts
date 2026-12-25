@@ -3,6 +3,7 @@ import {
   accumulateWheelDelta,
   advanceScrollMachine,
   applyScrollIntent,
+  applyWheelStep,
   createScrollMachineState,
   getCycleForScrollMachine,
   WHEEL_TRIGGER_THRESHOLD_PX,
@@ -46,6 +47,20 @@ describe("applyScrollIntent", () => {
     const queuedUp = applyScrollIntent(playing, -1, 4);
     const replaced = applyScrollIntent(queuedUp, 1, 4);
     expect(replaced.pendingDirection).toBe(1);
+  });
+});
+
+describe("applyWheelStep", () => {
+  it("starts a transition while holding", () => {
+    const next = applyWheelStep(createScrollMachineState(0), 1, 4);
+    expect(next.status).toBe("playing-forward");
+  });
+
+  it("does not queue a second card while a transition is playing", () => {
+    const playing = applyWheelStep(createScrollMachineState(1), 1, 4);
+    const ignored = applyWheelStep(playing, 1, 4);
+    expect(ignored).toEqual(playing);
+    expect(ignored.pendingDirection).toBeNull();
   });
 });
 

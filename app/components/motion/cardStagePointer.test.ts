@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   isPointInsideRect,
+  isStageChromeTarget,
   shouldCaptureStageScroll,
 } from "./cardStagePointer";
 
@@ -41,5 +42,11 @@ describe("shouldCaptureStageScroll", () => {
     expect(
       shouldCaptureStageScroll({ clientX: 250, clientY: 250 }, null),
     ).toBe(true);
+  });
+});
+
+describe("isStageChromeTarget", () => {
+  it("returns false when there is no Element target", () => {
+    expect(isStageChromeTarget(null)).toBe(false);
   });
 });

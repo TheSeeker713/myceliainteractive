@@ -22,16 +22,24 @@ import {
 import { MobileFeatureErrorBoundary } from "@/app/mobile/MobileFeatureErrorBoundary";
 import type { CardCycleState } from "./cardCycle";
 import {
-  accumulateWheelDelta,
   advanceScrollMachine,
   applyScrollIntent,
+  applyWheelStep,
   createScrollMachineState,
   getCycleForScrollMachine,
   REDUCED_FORWARD_TRANSITION_MS,
   WHEEL_TRIGGER_THRESHOLD_PX,
   type ScrollMachineState,
 } from "./cardScrollMachine";
-import { shouldCaptureStageScroll } from "./cardStagePointer";
+import {
+  isStageChromeTarget,
+  shouldCaptureStageScroll,
+} from "./cardStagePointer";
+import {
+  applyWheelGesture,
+  createWheelGestureState,
+  type WheelGestureState,
+} from "./wheelGestureController";
 import {
   isSamePathStageNavHref,
   paneIndexFromHash,
@@ -245,7 +253,7 @@ export function MyceliaCardStage({
   const useFadeTransition = reduceMotion || isMobileViewport;
   const rootRef = useRef<HTMLDivElement>(null);
   const machineRef = useRef<ScrollMachineState>(createScrollMachineState(0));
-  const wheelAccumRef = useRef(0);
+  const wheelGestureRef = useRef<WheelGestureState>(createWheelGestureState());
   const announcedIndexRef = useRef<number | null>(null);
   const pendingFocusIdRef = useRef<string | null>(null);
   const [machine, setMachine] = useState<ScrollMachineState>(() =>
@@ -370,10 +378,21 @@ export function MyceliaCardStage({
       if (next === machineRef.current) return;
       machineRef.current = next;
       setMachine(next);
-      wheelAccumRef.current = 0;
+    };
+
+    const commitWheelStep = (direction: 1 | -1) => {
+      const next = applyWheelStep(
+        machineRef.current,
+        direction,
+        panes.length,
+      );
+      if (next === machineRef.current) return;
+      machineRef.current = next;
+      setMachine(next);
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (isTypingTarget(event.target)) return;
       if (
@@ -523,37 +542,45 @@ export function MyceliaCardStage({
     }
 
     const onWheel = (event: WheelEvent) => {
-      // Over the card: native overflow scroll on .liquid-glass-card-content.
-      // Outside the card: accumulate toward a discrete card transition.
-      if (
-        !shouldCaptureStageScroll(
-          { clientX: event.clientX, clientY: event.clientY },
-          getCardRect(),
-        )
-      ) {
-        wheelAccumRef.current = 0;
-        return;
-      }
+      const overCard = !shouldCaptureStageScroll(
+        { clientX: event.clientX, clientY: event.clientY },
+        getCardRect(),
+      );
+      const result = applyWheelGesture(wheelGestureRef.current, {
+        deltaX: event.deltaX,
+        deltaY: event.deltaY,
+        deltaMode: event.deltaMode,
+        ctrlKey: event.ctrlKey,
+        metaKey: event.metaKey,
+        timeStamp: event.timeStamp,
+        startedOverCard: overCard,
+        overChrome: isStageChromeTarget(event.target),
+        viewportHeight: window.innerHeight,
+      });
+      wheelGestureRef.current = result.state;
 
-      event.preventDefault();
-      window.dispatchEvent(
-        new CustomEvent(MYCELIA_FLOW_WHEEL_EVENT, {
-          detail: { deltaY: event.deltaY },
-        }),
-      );
-      wheelAccumRef.current = accumulateWheelDelta(
-        wheelAccumRef.current,
-        event.deltaY,
-      );
-      if (Math.abs(wheelAccumRef.current) < WHEEL_TRIGGER_THRESHOLD_PX) return;
-      commitIntent(wheelAccumRef.current > 0 ? 1 : -1);
+      if (result.preventDefault) {
+        event.preventDefault();
+      }
+      if (result.feedAtmosphere) {
+        window.dispatchEvent(
+          new CustomEvent(MYCELIA_FLOW_WHEEL_EVENT, {
+            detail: { deltaY: result.atmosphereDeltaY },
+          }),
+        );
+      }
+      if (result.step) {
+        commitWheelStep(result.step);
+      }
     };
 
     let touchStartY: number | null = null;
     let touchStartsOverCard = false;
+    let touchConsumed = false;
     const onTouchStart = (event: TouchEvent) => {
       const touch = event.touches[0];
       touchStartY = touch?.clientY ?? null;
+      touchConsumed = false;
       touchStartsOverCard = touch
         ? !shouldCaptureStageScroll(
             { clientX: touch.clientX, clientY: touch.clientY },
@@ -566,9 +593,9 @@ export function MyceliaCardStage({
       const touch = event.touches[0];
       if (!touch) return;
 
-      // If the gesture began on the card, keep native in-card scrolling.
+      // If the gesture began on the card, keep native in-card scrolling,
+      // including at the top or bottom edge.
       if (touchStartsOverCard) {
-        wheelAccumRef.current = 0;
         return;
       }
 
@@ -578,20 +605,33 @@ export function MyceliaCardStage({
           detail: { deltaY },
         }),
       );
+      if (touchConsumed) {
+        event.preventDefault();
+        return;
+      }
       if (Math.abs(deltaY) < WHEEL_TRIGGER_THRESHOLD_PX) return;
       event.preventDefault();
-      commitIntent(deltaY > 0 ? 1 : -1);
-      touchStartY = touch.clientY;
+      commitWheelStep(deltaY > 0 ? 1 : -1);
+      touchConsumed = true;
+    };
+    const onTouchEnd = () => {
+      touchStartY = null;
+      touchConsumed = false;
+      touchStartsOverCard = false;
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd);
+    window.addEventListener("touchcancel", onTouchEnd);
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [panes.length, isMobileViewport]);

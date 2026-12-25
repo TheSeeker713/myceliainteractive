@@ -52,6 +52,21 @@ export function accumulateWheelDelta(
  * - While playing: ignore same-direction spam; queue at most one opposite
  *   (or same) pending step to run after the current animation finishes.
  */
+/**
+ * Wheel-driven steps advance only while holding. Momentum tails must not
+ * queue a second card through pendingDirection.
+ */
+export function applyWheelStep(
+  state: ScrollMachineState,
+  direction: 1 | -1,
+  cardCount: number,
+): ScrollMachineState {
+  if (state.status !== "holding") {
+    return state;
+  }
+  return applyScrollIntent(state, direction, cardCount);
+}
+
 export function applyScrollIntent(
   state: ScrollMachineState,
   direction: 1 | -1,

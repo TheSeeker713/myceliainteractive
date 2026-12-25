@@ -34,3 +34,11 @@ export function shouldCaptureStageScroll(
 ): boolean {
   return !isPointInsideRect(point, cardRect);
 }
+
+/** Header, footer, and dialogs keep native wheel / keyboard behavior. */
+export function isStageChromeTarget(target: EventTarget | null): boolean {
+  if (target == null) return false;
+  if (typeof Element === "undefined") return false;
+  if (!(target instanceof Element)) return false;
+  return Boolean(target.closest("header, footer, [role='dialog']"));
+}
