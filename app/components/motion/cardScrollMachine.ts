@@ -19,8 +19,8 @@ export type ScrollMachineState = {
 };
 
 export const WHEEL_TRIGGER_THRESHOLD_PX = 72;
-export const FORWARD_TRANSITION_MS = 1450;
-export const BACKWARD_TRANSITION_MS = 1450;
+export const FORWARD_TRANSITION_MS = 800;
+export const BACKWARD_TRANSITION_MS = 800;
 export const REDUCED_FORWARD_TRANSITION_MS = 900;
 export const REDUCED_BACKWARD_TRANSITION_MS = 900;
 

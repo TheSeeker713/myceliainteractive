@@ -6,6 +6,10 @@ import {
   applyWheelStep,
   createScrollMachineState,
   getCycleForScrollMachine,
+  BACKWARD_TRANSITION_MS,
+  FORWARD_TRANSITION_MS,
+  REDUCED_BACKWARD_TRANSITION_MS,
+  REDUCED_FORWARD_TRANSITION_MS,
   WHEEL_TRIGGER_THRESHOLD_PX,
 } from "./cardScrollMachine";
 
@@ -121,5 +125,19 @@ describe("WHEEL_TRIGGER_THRESHOLD_PX", () => {
   it("is a normal single-gesture magnitude", () => {
     expect(WHEEL_TRIGGER_THRESHOLD_PX).toBeGreaterThanOrEqual(40);
     expect(WHEEL_TRIGGER_THRESHOLD_PX).toBeLessThanOrEqual(120);
+  });
+});
+
+describe("desktop transition duration", () => {
+  it("keeps full-motion desktop transitions between 700 and 900 ms", () => {
+    expect(FORWARD_TRANSITION_MS).toBeGreaterThanOrEqual(700);
+    expect(FORWARD_TRANSITION_MS).toBeLessThanOrEqual(900);
+    expect(BACKWARD_TRANSITION_MS).toBeGreaterThanOrEqual(700);
+    expect(BACKWARD_TRANSITION_MS).toBeLessThanOrEqual(900);
+  });
+
+  it("leaves reduced-motion timings unchanged", () => {
+    expect(REDUCED_FORWARD_TRANSITION_MS).toBe(900);
+    expect(REDUCED_BACKWARD_TRANSITION_MS).toBe(900);
   });
 });
