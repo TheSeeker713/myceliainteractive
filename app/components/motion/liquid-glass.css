@@ -369,6 +369,10 @@
   min-height: calc(100dvh - var(--header-h) - var(--footer-h));
 }
 
+.liquid-glass-page.roadmap-footer-clearance {
+  padding-bottom: calc(var(--footer-h) + 1.25rem);
+}
+
 .liquid-glass-card--cover {
   width: 100%;
   max-width: min(100%, 76rem);
@@ -478,6 +482,16 @@
   overscroll-behavior: contain;
 }
 
+/* Keep desktop stage cards above the sticky footer. */
+@media (min-width: 768px) {
+  .liquid-glass-card-content--stage {
+    max-height: min(
+      48rem,
+      calc(100dvh - var(--header-h) - var(--footer-h) - 10rem)
+    );
+  }
+}
+
 /* Nested utility text inside cards (milestones, bullets) — desktop bump + aura */
 @media (min-width: 1024px) {
   .liquid-glass-card .text-sm {
@@ -573,4 +587,11 @@ html[data-theme="dark"] .mycelia-onboarding-primary {
    drops --footer-h so the footer sits in document flow below the stage. */
 .mycelia-card-stage-root {
   height: calc(100dvh - var(--header-h) - var(--footer-h));
+}
+
+/* /ls: keep the last card fully above the sticky desktop footer. */
+@media (min-width: 768px) {
+  .ls-landing-stage .mycelia-card-stage-root {
+    height: calc(100dvh - var(--header-h) - var(--footer-h) - 0.75rem);
+  }
 }

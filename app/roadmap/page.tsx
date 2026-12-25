@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RoadmapPage() {
   return (
-    <LiquidGlassPage>
+    <LiquidGlassPage className="roadmap-footer-clearance">
       <LiquidGlassSurface variant="fill" trackPointer>
         <div className="mb-6 flex items-center justify-end">
           <Link

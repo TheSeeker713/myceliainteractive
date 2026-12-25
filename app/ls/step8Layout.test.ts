@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+function read(rel: string) {
+  return readFileSync(join(process.cwd(), rel), "utf8");
+}
+
+describe("step 8 layout", () => {
+  it("shows /ls key art as full-width 16:9 on mobile and desktop", () => {
+    const hero = read("app/ls/LiminalSinHero.tsx");
+    expect(hero).not.toContain("MobileCardImage");
+    expect(hero).toContain("aspect-video w-full");
+    expect(hero).not.toContain("max-md:hidden");
+  });
+
+  it("adds sticky-footer clearance on /roadmap and the /ls stage", () => {
+    const roadmap = read("app/roadmap/page.tsx");
+    const landing = read("app/ls/LiminalSinLanding.tsx");
+    const glass = read("app/components/motion/liquid-glass.css");
+    expect(roadmap).toContain("roadmap-footer-clearance");
+    expect(glass).toContain("roadmap-footer-clearance");
+    expect(landing).toContain("ls-landing-stage");
+    expect(glass).toContain("--footer-h");
+    expect(glass).toContain("ls-landing-stage");
+  });
+
+  it("moves mobile guide chevrons off the card text", () => {
+    const guide = read("app/styles/mobile/card-guide.css");
+    const mobileGlass = read("app/styles/mobile/liquid-glass.mobile.css");
+    expect(guide).toContain("left: -1.7rem");
+    expect(guide).toContain("right: -1.7rem");
+    expect(guide).not.toContain("left: 0.35rem");
+    expect(mobileGlass).toContain("padding-inline: 2.5rem");
+  });
+});

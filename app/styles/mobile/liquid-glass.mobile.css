@@ -32,6 +32,11 @@
     touch-action: pan-y;
   }
 
+  /* Room for first-visit chevrons outside the card text. */
+  .liquid-glass-sticky-stage {
+    padding-inline: 2.5rem;
+  }
+
   /* Prefer JS horizontal drag over browser back-swipe while on the card shell. */
   .liquid-glass-stage-card,
   .mycelia-card-drag-layer {

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Button } from "@/app/components/studio/Button";
-import { MobileCardImage } from "@/app/mobile/MobileCardImage";
 
 export function LiminalSinHeroContent() {
   return (
@@ -28,11 +27,18 @@ export function LiminalSinHeroContent() {
         <p className="mt-4 text-sm text-studio-text-muted">
           Vertical slice prototype · Gemini Live Agent Challenge 2026
         </p>
-        <MobileCardImage
+      </div>
+      <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[color:var(--theme-inset-border)] shadow-sm">
+        <Image
           src="/assets/images/Liminal_Sin_Title.jpg"
           alt="Liminal Sin"
-          className="mt-5"
+          fill
+          className="object-cover"
+          priority
+          sizes="(max-width: 1024px) 100vw, 896px"
         />
+      </div>
+      <div>
         {/* ≤767: one primary CTA; secondary links as compact text row; demote /ls/game */}
         <div className="mt-8 space-y-4">
           <Button href="#access" className="w-full min-h-11 md:w-auto">
@@ -61,16 +67,6 @@ export function LiminalSinHeroContent() {
             </Button>
           </div>
         </div>
-      </div>
-      <div className="relative aspect-video rounded-xl overflow-hidden border border-[color:var(--theme-inset-border)] shadow-sm max-md:hidden">
-        <Image
-          src="/assets/images/Liminal_Sin_Title.jpg"
-          alt="Liminal Sin"
-          fill
-          className="object-cover"
-          priority
-          sizes="(max-width: 1024px) 100vw, 896px"
-        />
       </div>
     </div>
   );

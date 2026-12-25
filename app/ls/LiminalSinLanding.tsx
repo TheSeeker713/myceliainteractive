@@ -59,5 +59,9 @@ export function LiminalSinLanding() {
     [],
   );
 
-  return <MyceliaCardStage panes={panes} reduceMotion={reduceMotion} />;
+  return (
+    <div className="ls-landing-stage">
+      <MyceliaCardStage panes={panes} reduceMotion={reduceMotion} />
+    </div>
+  );
 }
