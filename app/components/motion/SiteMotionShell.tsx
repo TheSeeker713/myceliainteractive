@@ -33,10 +33,6 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
     setTiltPermission(state);
   }, []);
 
-  const onOpenAccessibility = useCallback(() => {
-    window.dispatchEvent(new CustomEvent(OPEN_ACCESSIBILITY_EVENT));
-  }, []);
-
   if (!enabled) {
     return <>{children}</>;
   }
@@ -49,10 +45,7 @@ export function SiteMotionShell({ children }: SiteMotionShellProps) {
       />
       {!reduceMotion && !prefs.pauseAtmosphere ? (
         <>
-          <MotionOnboardingGate
-            onTiltPermission={onTiltPermission}
-            onOpenAccessibility={onOpenAccessibility}
-          />
+          <MotionOnboardingGate onTiltPermission={onTiltPermission} />
           <MobileTiltParallax
             enabled={!reduceMotion && !prefs.pauseAtmosphere}
             permission={tiltPermission}

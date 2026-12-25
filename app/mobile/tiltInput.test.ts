@@ -26,4 +26,12 @@ describe("tiltInput", () => {
     const state = getOrientationPermissionState();
     expect(["unsupported", "granted", "prompt"]).toContain(state);
   });
+
+  it("does not treat a non-iOS requestPermission API as a prompt gate", async () => {
+    const { isIosOrientationPermissionGate } = await import("./tiltInput");
+    expect(typeof isIosOrientationPermissionGate()).toBe("boolean");
+    if (!isIosOrientationPermissionGate()) {
+      expect(getOrientationPermissionState()).not.toBe("prompt");
+    }
+  });
 });

@@ -51,6 +51,14 @@ export type OrientationPermissionState =
   | "granted"
   | "denied";
 
+/** iOS / iPadOS still require a gesture before DeviceOrientation events. */
+export function isIosOrientationPermissionGate(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  if (/iP(hone|ad|od)/.test(ua)) return true;
+  return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+}
+
 export function getOrientationPermissionState(): OrientationPermissionState {
   if (typeof window === "undefined") return "unsupported";
   if (
@@ -64,6 +72,11 @@ export function getOrientationPermissionState(): OrientationPermissionState {
   };
   if (typeof DOE.requestPermission !== "function") {
     // Non-iOS: usually available without a permission gate.
+    return "granted";
+  }
+  // Chrome on macOS now exposes requestPermission and resolves granted.
+  // Only iOS / iPadOS need the targeted tilt control.
+  if (!isIosOrientationPermissionGate()) {
     return "granted";
   }
   return "prompt";
@@ -80,7 +93,10 @@ export async function requestOrientationPermission(): Promise<
   const DOE = DeviceOrientationEvent as unknown as {
     requestPermission?: () => Promise<"granted" | "denied">;
   };
-  if (typeof DOE.requestPermission !== "function") {
+  if (
+    typeof DOE.requestPermission !== "function" ||
+    !isIosOrientationPermissionGate()
+  ) {
     return "granted";
   }
   try {

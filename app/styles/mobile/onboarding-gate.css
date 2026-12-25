@@ -1,72 +1,36 @@
-/* First-visit motion onboarding (Part 4). */
+/* Targeted iOS tilt control. Not a sitewide first-visit overlay. */
 
-.mycelia-onboarding-root {
+.mycelia-tilt-prompt {
   position: fixed;
-  inset: 0;
-  z-index: calc(var(--z-site-chrome) + 40);
+  right: max(0.75rem, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--footer-h, 4.5rem) + 0.75rem);
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
+  z-index: calc(var(--z-site-chrome) + 20);
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: max(1rem, env(safe-area-inset-top, 0px))
-    max(1rem, env(safe-area-inset-right, 0px))
-    max(1rem, env(safe-area-inset-bottom, 0px))
-    max(1rem, env(safe-area-inset-left, 0px));
-  background: rgba(10, 12, 14, 0.45);
-  transform: translate3d(0, 0, 0);
-  box-sizing: border-box;
-}
-
-.mycelia-onboarding-root--desktop {
-  align-items: center;
-}
-
-.mycelia-onboarding-panel {
-  width: min(100%, 24rem);
-  border-radius: 1rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(100% - 1.5rem, 22rem);
+  margin-left: auto;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 0.9rem;
   border: 1px solid var(--theme-chrome-border);
   background: var(--studio-surface);
   color: var(--studio-text);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-  padding: 1.25rem 1.25rem 1.35rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
 }
 
-.mycelia-onboarding-root--desktop .mycelia-onboarding-panel {
-  width: min(100%, 22rem);
-  padding: 1rem 1.1rem 1.15rem;
-}
-
-.mycelia-onboarding-title {
+.mycelia-tilt-prompt-copy {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.mycelia-onboarding-body,
-.mycelia-onboarding-note {
-  margin: 0.65rem 0 0;
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--studio-text-muted);
 }
 
-.mycelia-onboarding-link {
-  border: 0;
-  padding: 0;
-  background: none;
-  color: var(--studio-accent);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  cursor: pointer;
-  min-height: 1.5rem;
-}
-
-.mycelia-onboarding-actions {
+.mycelia-tilt-prompt-actions {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-top: 1.1rem;
 }
 
 .mycelia-onboarding-primary,
@@ -91,4 +55,15 @@
   border: 1px solid var(--theme-chrome-border);
   background: var(--theme-utility-bg);
   color: var(--studio-text);
+}
+
+@media (min-width: 40rem) {
+  .mycelia-tilt-prompt-actions {
+    flex-direction: row;
+  }
+
+  .mycelia-onboarding-primary,
+  .mycelia-onboarding-secondary {
+    flex: 1;
+  }
 }
