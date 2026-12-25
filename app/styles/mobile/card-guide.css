@@ -65,6 +65,26 @@
   line-height: 1.2;
 }
 
+html[data-theme="dark"] .mycelia-card-nav {
+  background: rgba(16, 22, 24, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e8efed;
+}
+
+html[data-theme="dark"] .mycelia-card-nav-hint,
+html[data-theme="dark"] .mycelia-card-nav-btn {
+  color: #e8efed;
+}
+
+html[data-theme="dark"] .mycelia-card-nav-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme="dark"] .mycelia-card-nav-count {
+  color: #d7e2df;
+}
+
 @media (max-height: 640px) {
   .mycelia-card-nav {
     margin-top: 0.4rem;

@@ -19,4 +19,12 @@ describe("mobile card navigation", () => {
     expect(nav).toContain("Next card");
     expect(nav).toContain("of {count}");
   });
+
+  it("keeps Darkside swipe-bar text on an opaque high-contrast fill", () => {
+    const guide = read("app/styles/mobile/card-guide.css");
+    expect(guide).toContain('html[data-theme="dark"] .mycelia-card-nav');
+    expect(guide).toContain("background: rgba(16, 22, 24, 0.92)");
+    expect(guide).toContain("color: #e8efed");
+    expect(guide).toContain("color: #d7e2df");
+  });
 });
