@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import type { ScrollStageSection } from "./ScrollStage";
+type ScrollStageSection = {
+  id: string;
+};
 import {
   getScrollProgressFromSection,
   getViewportRatio,

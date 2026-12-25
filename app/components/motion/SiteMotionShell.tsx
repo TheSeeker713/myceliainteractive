@@ -18,8 +18,8 @@ type SiteMotionShellProps = {
 
 /**
  * A6 cutover: Mycelia Flow WebGL atmosphere.
- * VideoBackground.tsx remains in the repo for rollback until A8.
- * Part 4: onboarding gate + mobile tilt → shared pointer bridge.
+ * Motion and reduced-motion stay in Accessibility / Settings.
+ * Part 4: targeted mobile tilt controls + shared pointer bridge.
  */
 export function SiteMotionShell({ children }: SiteMotionShellProps) {
   const pathname = usePathname();

@@ -103,6 +103,20 @@ export function shouldRenderFrame(
   return lastTimestamp === 0 || timestamp - lastTimestamp >= frameIntervalMs;
 }
 
+/** Atmosphere footage is 24 fps; skip duplicate texSubImage2D uploads. */
+export const ATMOSPHERE_VIDEO_FPS = 24;
+
+export function shouldUploadVideoFrame(
+  currentTime: number,
+  lastUploadedTime: number,
+  fps: number = ATMOSPHERE_VIDEO_FPS,
+): boolean {
+  if (!Number.isFinite(currentTime) || currentTime < 0) return false;
+  if (lastUploadedTime < 0) return true;
+  if (currentTime + 1e-4 < lastUploadedTime) return true;
+  return currentTime - lastUploadedTime >= 1 / fps - 1e-4;
+}
+
 function compileShader(
   gl: WebGL2RenderingContext,
   type: number,
@@ -284,10 +298,18 @@ export function createWebGLAtmosphereRenderer(
     textureImage.src = textureUrl;
   }
 
+  let lastUploadedVideoTime = -1;
+
   const uploadVideoFrame = () => {
     if (!textureVideo || disposed) return false;
     if (textureVideo.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
       return false;
+    }
+    if (
+      videoTextureAllocated &&
+      !shouldUploadVideoFrame(textureVideo.currentTime, lastUploadedVideoTime)
+    ) {
+      return true;
     }
     const nextWidth = textureVideo.videoWidth;
     const nextHeight = textureVideo.videoHeight;
@@ -323,6 +345,8 @@ export function createWebGLAtmosphereRenderer(
         textureVideo,
       );
     }
+
+    lastUploadedVideoTime = textureVideo.currentTime;
 
     if (!textureReadyNotified) {
       textureReadyNotified = true;

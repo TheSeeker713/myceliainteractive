@@ -9,12 +9,12 @@ import { ContactContent } from "@/app/components/studio/sections/ContactSection"
 export const metadata: Metadata = {
   title: "Contact | Mycelia Interactive LLC",
   description:
-    "Get in touch with Mycelia Interactive LLC for collaboration, press, or private access to Liminal Sin.",
+    "Get in touch with Mycelia Interactive LLC for collaboration or press.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | Mycelia Interactive LLC",
     description:
-      "Get in touch with Mycelia Interactive LLC for collaboration, press, or private access to Liminal Sin.",
+      "Get in touch with Mycelia Interactive LLC for collaboration or press.",
     url: "https://www.myceliainteractive.com/contact",
   },
 };

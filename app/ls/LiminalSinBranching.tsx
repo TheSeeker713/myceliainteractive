@@ -2,49 +2,47 @@
 
 import { FoldCard } from "@/app/components/motion/FoldCard";
 
-const SCOPE_ITEMS = [
-  { label: "Scope", value: "Act 1 vertical slice: Vegas Underground setting" },
+const BRANCH_ITEMS = [
   {
-    label: "Actors",
-    value: "Jason and the Player — live voice-driven exchange in the prototype",
-  },
-  {
-    label: "Mechanics",
-    value: "Voice-driven interaction, Game Master perception, dread escalation",
-  },
-  {
-    label: "MVP forward",
+    label: "Three CRT checkpoints",
     value:
-      "An enhanced trust system is planned for the MVP (not in this vertical slice)",
+      "Episode 1 has three CRT zones where the three meet the Seeker. They are the Service Monitor Closet, the Construction Trailer Set, and the Waterpark Kiosk CRT.",
   },
   {
-    label: "Submission",
-    value: "Gemini Live Agent Challenge 2026: live interactive demo",
-  },
-  {
-    label: "Access",
+    label: "Canon endings",
     value:
-      "Gated prototype: approved requests receive play link within 24 hours",
+      "Canon endings cut on a cliffhanger, and the main one holds on the three in the labyrinthine waterpark. They are saved so a later episode can continue from that state.",
+  },
+  {
+    label: "Non-canon endings",
+    value:
+      "When a non-canon path ends, the story jumps back to an earlier CRT checkpoint. The jump keeps them underground.",
+  },
+  {
+    label: "Over 200 endings",
+    value:
+      "Episode 1 is planned for more than 200 ending variants, grouped into ranges.",
+  },
+  {
+    label: "Runtime",
+    value: "A full Episode 1 run is targeted at 30 to 40 minutes.",
   },
 ] as const;
 
-/** ≤767: 3–4 scope lines (triage); desktop keeps full FoldCard grid. */
-const MOBILE_SCOPE_ITEMS = SCOPE_ITEMS.slice(0, 4);
-
-export function LiminalSinSliceScopeContent() {
+export function LiminalSinBranchingContent() {
   return (
     <>
       <h2 className="text-2xl font-semibold text-studio-text mb-3">
-        Vertical Slice Scope
+        Every run of Episode 1 is different
       </h2>
       <p className="text-studio-text-muted max-w-2xl mb-8 max-md:mb-4 leading-relaxed">
-        This build is a focused technology demonstration, not the full game. It
-        proves real-time multi-agent narrative and generative media orchestration
-        under live player input. An enhanced trust system is planned for the MVP
-        and is not claimed as working in this prototype.
+        Episode 1 is built on procedural storytelling from the first frame to
+        the end. The general flow is set in advance, and the path, dialogue, and
+        outcome inside it change with character decisions, device states, and
+        what the Watchers say and when.
       </p>
       <ul className="md:hidden space-y-3 list-none p-0 m-0">
-        {MOBILE_SCOPE_ITEMS.map((item) => (
+        {BRANCH_ITEMS.map((item) => (
           <li
             key={item.label}
             className="border-b border-[color:var(--theme-inset-border)] pb-3 last:border-0"
@@ -59,11 +57,11 @@ export function LiminalSinSliceScopeContent() {
         ))}
       </ul>
       <div className="hidden md:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {SCOPE_ITEMS.map((item, index) => (
+        {BRANCH_ITEMS.map((item, index) => (
           <FoldCard
             key={item.label}
             index={index}
-            total={SCOPE_ITEMS.length}
+            total={BRANCH_ITEMS.length}
             className="p-5"
           >
             <p className="text-xs font-medium uppercase tracking-wide text-studio-accent">

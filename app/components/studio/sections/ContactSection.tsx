@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/app/components/studio/Button";
 import { SceneCard } from "@/app/components/studio/SceneCard";
 
 export function ContactContent() {
@@ -39,11 +38,6 @@ export function ContactContent() {
         </a>
       </p>
       <p className="liquid-glass-body">New Mexico, United States</p>
-      <div className="pt-2 flex flex-col sm:flex-row gap-3">
-        <Button href="/ls#access" className="w-full sm:w-auto">
-          Request Private Access to Liminal Sin
-        </Button>
-      </div>
     </SceneCard>
   );
 }

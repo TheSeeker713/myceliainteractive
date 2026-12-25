@@ -3,28 +3,19 @@
 import { useMemo } from "react";
 import { MyceliaCardStage } from "@/app/components/motion/MyceliaCardStage";
 import { useMyceliaReduceMotion } from "@/app/components/motion/useMyceliaReduceMotion";
-import { LiminalSinArchitectureContent } from "@/app/ls/LiminalSinArchitecture";
+import { LiminalSinBranchingContent } from "@/app/ls/LiminalSinBranching";
+import { LiminalSinCharactersContent } from "@/app/ls/LiminalSinCharacters";
 import { LiminalSinExperienceContent } from "@/app/ls/LiminalSinExperienceTeaser";
 import { LiminalSinHeroContent } from "@/app/ls/LiminalSinHero";
-import { LiminalSinSliceScopeContent } from "@/app/ls/LiminalSinSliceScope";
-import {
-  LiminalSinAccessContent,
-  LiminalSinCapabilitiesContent,
-} from "@/app/ls/LiminalSinStorySections";
+import { LiminalSinPipelineContent } from "@/app/ls/LiminalSinPipeline";
+import { LiminalSinWatchersContent } from "@/app/ls/LiminalSinWatchers";
 
-function AccessFooterNote() {
+function LsFooterNote() {
   return (
-    <div className="space-y-3">
-      <p className="liquid-glass-body text-studio-text-muted">
-        <span className="font-medium text-studio-text">Desktop experience:</span>{" "}
-        Liminal Sin is designed for desktop browsers. Mobile play is not
-        supported.
-      </p>
-      <p className="text-sm text-studio-text-muted">
-        LIMINAL SIN&trade; is a work of interactive fiction. All characters and
-        events are fictional.
-      </p>
-    </div>
+    <p className="text-sm text-studio-text-muted">
+      LIMINAL SIN&trade; is a work of interactive fiction. All characters and
+      events are fictional.
+    </p>
   );
 }
 
@@ -36,21 +27,23 @@ export function LiminalSinLanding() {
       { label: "Liminal Sin hero", content: <LiminalSinHeroContent /> },
       {
         id: "experience",
-        label: "Experience",
+        label: "Episode 1 story",
         content: <LiminalSinExperienceContent />,
       },
-      { label: "Capabilities", content: <LiminalSinCapabilitiesContent /> },
-      { label: "Architecture", content: <LiminalSinArchitectureContent /> },
-      { label: "Slice scope", content: <LiminalSinSliceScopeContent /> },
+      { label: "Watchers and controls", content: <LiminalSinWatchersContent /> },
+      { label: "Characters", content: <LiminalSinCharactersContent /> },
       {
-        id: "access",
-        label: "Request access",
+        label: "Branching and checkpoints",
+        content: <LiminalSinBranchingContent />,
+      },
+      {
+        id: "pipeline",
+        label: "Tech pipeline",
         content: (
           <div className="space-y-8">
-            <LiminalSinAccessContent />
-            {/* ≤767: form already carries one desktop note; trim trademark block */}
+            <LiminalSinPipelineContent />
             <div className="max-md:hidden">
-              <AccessFooterNote />
+              <LsFooterNote />
             </div>
           </div>
         ),

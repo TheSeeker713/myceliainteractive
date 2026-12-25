@@ -46,8 +46,15 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: "/assets/images/Mycelia_Interactive_Logo.jpg",
-    apple: "/assets/images/Mycelia_Interactive_Logo.jpg",
+    icon: [
+      { url: "/assets/images/favicon-32.png", sizes: "32x32", type: "image/png" },
+      {
+        url: "/assets/images/favicon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+    ],
+    apple: "/assets/images/apple-touch-icon.png",
   },
   openGraph: {
     type: "website",
@@ -59,7 +66,7 @@ export const metadata: Metadata = {
     siteName: "Mycelia Interactive LLC",
     images: [
       {
-        url: "/assets/images/Liminal_Sin_Title.jpg",
+        url: "/assets/images/og-studio.jpg",
         width: 1200,
         height: 630,
         alt: "Mycelia Interactive LLC",

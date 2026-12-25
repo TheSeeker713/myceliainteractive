@@ -135,6 +135,10 @@
   --lg-studio-card-hover-shadow: rgba(45, 106, 126, 0.06);
 
   --theme-atmosphere-scrim: transparent;
+  --theme-atmosphere-grade: rgba(232, 214, 186, 0.35);
+  --theme-atmosphere-vignette: rgba(18, 28, 32, 0.16);
+  --lg-heading-glow: 0 0 16px rgba(26, 72, 86, 0.12);
+  --lg-card-contact-shadow: rgba(2, 10, 14, 0.16);
   --theme-hero-secondary-bg: rgba(255, 255, 255, 0.55);
   --theme-hero-secondary-bg-hover: rgba(255, 255, 255, 0.7);
   --theme-hero-secondary-border: rgba(255, 255, 255, 0.25);
@@ -264,6 +268,10 @@ html[data-theme="dark"] {
   --lg-studio-card-hover-shadow: rgba(143, 208, 222, 0.12);
 
   --theme-atmosphere-scrim: rgba(6, 10, 12, 0.5);
+  --theme-atmosphere-grade: rgba(90, 154, 171, 0.22);
+  --theme-atmosphere-vignette: rgba(0, 0, 0, 0.38);
+  --lg-heading-glow: 0 0 18px rgba(143, 208, 222, 0.16);
+  --lg-card-contact-shadow: rgba(0, 0, 0, 0.42);
   --theme-hero-secondary-bg: rgba(16, 22, 24, 0.88);
   --theme-hero-secondary-bg-hover: rgba(22, 32, 36, 0.94);
   --theme-hero-secondary-border: rgba(255, 255, 255, 0.28);

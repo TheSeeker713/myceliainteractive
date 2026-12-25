@@ -51,10 +51,15 @@ function PosterFallback({
 
 function AtmosphereScrim() {
   return (
-    <div
-      className="mycelia-atmosphere-scrim pointer-events-none fixed inset-0 z-0"
-      aria-hidden="true"
-    />
+    <>
+      <div
+        className="mycelia-atmosphere-scrim pointer-events-none fixed inset-0 z-0"
+        aria-hidden="true"
+      />
+      <div className="mycelia-atmosphere-grade" aria-hidden="true" />
+      <div className="mycelia-atmosphere-vignette" aria-hidden="true" />
+      <div className="mycelia-atmosphere-grain" aria-hidden="true" />
+    </>
   );
 }
 
