@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { CHANNELS } from "@/app/components/studio/data";
 import { Button } from "@/app/components/studio/Button";
 
@@ -25,6 +26,15 @@ export function ChannelsContent() {
             key={channel.name}
             className="rounded-xl border border-[color:var(--theme-inner-card-border)] bg-[color:var(--theme-inner-card-bg)] p-4"
           >
+            <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-lg border border-[color:var(--theme-inner-card-border)] bg-[color:var(--theme-inner-card-bg)]">
+              <Image
+                src={channel.image}
+                alt={channel.name}
+                fill
+                className="object-contain object-center"
+                sizes="(max-width: 640px) 100vw, 50vw"
+              />
+            </div>
             <h2 className="text-base font-semibold text-studio-text lg:text-lg">
               {channel.name}
             </h2>

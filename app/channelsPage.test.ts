@@ -63,6 +63,17 @@ describe("channels page, project links, and header access", () => {
       "Visit DigiArtifact",
       "Visit The S33k3r",
     ]);
+    expect(CHANNELS.map((channel) => channel.image)).toEqual([
+      "/channels/altered-imagination-studios.webp",
+      "/channels/studio-25-films.webp",
+      "/channels/digiartifact.webp",
+      "/channels/the-s33k3r.webp",
+    ]);
+    for (const channel of CHANNELS) {
+      expect(
+        existsSync(join(process.cwd(), "public", channel.image.slice(1))),
+      ).toBe(true);
+    }
   });
 
   it("serves /channels with liquid-glass layout and sticky-footer clearance", () => {
@@ -75,6 +86,9 @@ describe("channels page, project links, and header access", () => {
     expect(section).toContain("CHANNELS");
     expect(section).toContain('target="_blank"');
     expect(section).toContain('rel="noopener noreferrer"');
+    expect(section).toContain("object-contain");
+    expect(section).toContain("aspect-video");
+    expect(section).toContain("channel.image");
     expect(section).not.toContain("—");
   });
 

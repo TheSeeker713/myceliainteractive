@@ -43,12 +43,14 @@ export const CHANNELS = [
     description: "Daily AI video and visual production branch.",
     href: "https://www.facebook.com/alteredimaginationstudios/",
     linkLabel: "Visit on Facebook",
+    image: "/channels/altered-imagination-studios.webp",
   },
   {
     name: "Studio 25 Films",
     description: "Non-AI film and documentary production company.",
     href: "https://studio25films.com",
     linkLabel: "Visit Studio 25 Films",
+    image: "/channels/studio-25-films.webp",
   },
   {
     name: "DigiArtifact",
@@ -56,12 +58,14 @@ export const CHANNELS = [
       "Website and marketplace bringing together Mycelia Interactive's characters, stories, and products.",
     href: "https://www.digiartifact.com",
     linkLabel: "Visit DigiArtifact",
+    image: "/channels/digiartifact.webp",
   },
   {
     name: "The S33k3r",
     description: "Ongoing ARG and FMV interactive series.",
     href: "https://www.thes33k3r.com",
     linkLabel: "Visit The S33k3r",
+    image: "/channels/the-s33k3r.webp",
   },
 ] as const;
 
