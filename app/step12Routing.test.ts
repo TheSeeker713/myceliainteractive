@@ -27,12 +27,12 @@ describe("step 12 routing, SEO, and headers", () => {
   it("documents HTTPS www canonicalization and security headers", () => {
     const worker = read("workers/signup-api.ts");
     const headers = read("public/_headers");
-    const redirects = read("public/_redirects");
     expect(worker).toContain("https:");
     expect(worker).toContain("www.myceliainteractive.com");
+    expect(worker).toContain("canonicalRedirect");
     expect(headers).toContain("X-Frame-Options: DENY");
     expect(headers).toContain("Strict-Transport-Security");
-    expect(redirects).toContain("https://www.myceliainteractive.com");
+    expect(existsSync(join(process.cwd(), "public/_redirects"))).toBe(false);
   });
 
   it("uses a 1200x630 studio OG image and crawler homepage copy", () => {

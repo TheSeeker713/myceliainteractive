@@ -28,8 +28,7 @@ type TipPos = { top: number; left: number };
 
 /**
  * Home / brand control.
- * - Below lg (mobile + tablet hamburger chrome): existing banner — unchanged.
- * - lg+ (desktop nav chrome): new MI mark (mi_logo.webp) only.
+ * Mobile, tablet, and desktop all use the square MI mark (`mi_logo.webp`).
  * Logo tip is pointer-events:none always — never a click-blocking layer and
  * does not participate in MotionOnboardingGate hit-testing (portaled tip sits
  * above the dimmer for visibility only, anchored to the logo rect).
@@ -78,22 +77,12 @@ export function SiteHomeLogo() {
         aria-label="Mycelia Interactive LLC home"
         className="site-home-logo group relative inline-flex items-center min-h-11 py-1 shrink-0 -ml-1 lg:ml-0"
       >
-        {/* Mobile / tablet: keep current banner logo (explicitly not the MI mark). */}
-        <Image
-          src="/assets/images/Mycelia Interactive Banner.png"
-          alt="Mycelia Interactive LLC"
-          width={280}
-          height={72}
-          className="h-8 w-auto object-contain lg:hidden"
-          priority
-        />
-        {/* Desktop-only mark */}
         <Image
           src="/assets/images/mi_logo.webp"
           alt="Mycelia Interactive LLC"
           width={160}
           height={160}
-          className="hidden lg:block h-8 lg:h-9 w-auto object-contain"
+          className="h-10 w-10 object-contain lg:h-9 lg:w-9"
           priority
         />
         {/* Hover / focus tip — desktop only; never captures pointer events */}

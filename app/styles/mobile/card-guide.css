@@ -1,83 +1,77 @@
-/* First-use mobile card guide (3F.4): edge arrows + tip strip. */
+/* Persistent mobile card navigation: swipe hint, pagination, prev/next. */
 
-.mycelia-card-guide-arrows {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.mycelia-card-guide-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 1.75rem;
-  height: 1.75rem;
-  opacity: 0.32;
-  color: var(--theme-guide-arrow);
-}
-
-.mycelia-card-guide-arrow--left {
-  left: -1.7rem;
-}
-
-.mycelia-card-guide-arrow--right {
-  right: -1.7rem;
-}
-
-.mycelia-card-guide-tip {
-  pointer-events: none;
+.mycelia-card-nav {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
   width: min(100%, 22rem);
   margin-inline: auto;
-  margin-top: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: 0.85rem;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.45rem;
+  border-radius: 0.95rem;
   border: 1px solid var(--theme-inset-border);
   background: var(--theme-inset-bg-strong);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   color: var(--theme-inset-text);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+}
+
+.mycelia-card-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--theme-inset-border);
+  border-radius: 0.8rem;
+  background: var(--theme-control-bg);
+  color: var(--theme-guide-arrow);
+  cursor: pointer;
+}
+
+.mycelia-card-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mycelia-card-nav-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mycelia-card-nav-copy {
+  min-width: 0;
   text-align: center;
 }
 
-.mycelia-card-guide-tip-full {
-  display: block;
+.mycelia-card-nav-hint {
+  margin: 0;
+  color: var(--theme-guide-arrow);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.25;
 }
 
-.mycelia-card-guide-tip-short {
-  display: none;
-}
-
-.mycelia-card-guide {
-  transition: opacity 280ms ease;
-  opacity: 1;
-}
-
-.mycelia-card-guide--fading {
-  opacity: 0;
+.mycelia-card-nav-count {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
 }
 
 @media (max-height: 640px) {
-  .mycelia-card-guide-tip {
+  .mycelia-card-nav {
     margin-top: 0.4rem;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.75rem;
+    padding: 0.3rem 0.35rem;
   }
 
-  .mycelia-card-guide-tip-full {
-    display: none;
-  }
-
-  .mycelia-card-guide-tip-short {
-    display: block;
-  }
-
-  .mycelia-card-guide-arrow {
-    width: 1.4rem;
-    height: 1.4rem;
-    opacity: 0.28;
+  .mycelia-card-nav-hint {
+    font-size: 0.8125rem;
   }
 }

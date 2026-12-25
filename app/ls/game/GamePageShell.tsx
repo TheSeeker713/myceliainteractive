@@ -47,11 +47,11 @@ export function GamePageShell({ children }: { children: React.ReactNode }) {
       >
         <Link href="/ls" aria-label="Return to Liminal Sin landing">
           <Image
-            src="/assets/images/Mycelia Interactive Banner.png"
+            src="/assets/images/mi_logo.webp"
             alt="Mycelia Interactive"
-            width={200}
-            height={56}
-            className="h-7 w-auto object-contain rounded"
+            width={160}
+            height={160}
+            className="h-8 w-8 object-contain"
           />
         </Link>
         <div className="flex items-center gap-4 text-xs text-purple-300/60 tracking-widest uppercase font-mono">

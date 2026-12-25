@@ -10,15 +10,6 @@ import { LiminalSinHeroContent } from "@/app/ls/LiminalSinHero";
 import { LiminalSinPipelineContent } from "@/app/ls/LiminalSinPipeline";
 import { LiminalSinWatchersContent } from "@/app/ls/LiminalSinWatchers";
 
-function LsFooterNote() {
-  return (
-    <p className="text-sm text-studio-text-muted">
-      LIMINAL SIN&trade; is a work of interactive fiction. All characters and
-      events are fictional.
-    </p>
-  );
-}
-
 export function LiminalSinLanding() {
   const { reduceMotion } = useMyceliaReduceMotion();
 
@@ -39,14 +30,7 @@ export function LiminalSinLanding() {
       {
         id: "pipeline",
         label: "Tech pipeline",
-        content: (
-          <div className="space-y-8">
-            <LiminalSinPipelineContent />
-            <div className="max-md:hidden">
-              <LsFooterNote />
-            </div>
-          </div>
-        ),
+        content: <LiminalSinPipelineContent />,
       },
     ],
     [],

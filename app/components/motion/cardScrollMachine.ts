@@ -35,6 +35,27 @@ export function createScrollMachineState(
   };
 }
 
+/** Wrap an index onto `[0, cardCount)`. */
+export function wrapCardIndex(index: number, cardCount: number): number {
+  const count = Math.max(cardCount, 1);
+  return ((index % count) + count) % count;
+}
+
+function neighborCardIndex(
+  cardIndex: number,
+  direction: 1 | -1,
+  cardCount: number,
+  wrap: boolean,
+): number | null {
+  const nextIndex = cardIndex + direction;
+  if (wrap) {
+    if (cardCount <= 1) return null;
+    return wrapCardIndex(nextIndex, cardCount);
+  }
+  if (nextIndex < 0 || nextIndex >= cardCount) return null;
+  return nextIndex;
+}
+
 export function accumulateWheelDelta(
   accumulated: number,
   deltaY: number,
@@ -60,17 +81,19 @@ export function applyWheelStep(
   state: ScrollMachineState,
   direction: 1 | -1,
   cardCount: number,
+  wrap = false,
 ): ScrollMachineState {
   if (state.status !== "holding") {
     return state;
   }
-  return applyScrollIntent(state, direction, cardCount);
+  return applyScrollIntent(state, direction, cardCount, wrap);
 }
 
 export function applyScrollIntent(
   state: ScrollMachineState,
   direction: 1 | -1,
   cardCount: number,
+  wrap = false,
 ): ScrollMachineState {
   if (state.status !== "holding") {
     return {
@@ -79,8 +102,7 @@ export function applyScrollIntent(
     };
   }
 
-  const nextIndex = state.cardIndex + direction;
-  if (nextIndex < 0 || nextIndex >= cardCount) {
+  if (neighborCardIndex(state.cardIndex, direction, cardCount, wrap) == null) {
     return state;
   }
 
@@ -97,6 +119,7 @@ export function advanceScrollMachine(
   elapsedMs: number,
   cardCount: number,
   reduceMotion: boolean,
+  wrap = false,
 ): ScrollMachineState {
   if (state.status === "holding") return state;
 
@@ -119,10 +142,9 @@ export function advanceScrollMachine(
   }
 
   const direction = state.status === "playing-forward" ? 1 : -1;
-  const settledIndex = Math.min(
-    cardCount - 1,
-    Math.max(0, state.cardIndex + direction),
-  );
+  const settledIndex =
+    neighborCardIndex(state.cardIndex, direction, cardCount, wrap) ??
+    Math.min(cardCount - 1, Math.max(0, state.cardIndex + direction));
 
   let settled: ScrollMachineState = {
     status: "holding",
@@ -136,6 +158,7 @@ export function advanceScrollMachine(
       settled,
       state.pendingDirection,
       cardCount,
+      wrap,
     );
   }
 
@@ -150,6 +173,8 @@ export function advanceScrollMachine(
 export function getCycleForScrollMachine(
   state: ScrollMachineState,
   reduceMotion: boolean,
+  cardCount = 1,
+  wrap = false,
 ): { cardIndex: number; cycle: CardCycleState } {
   const resolve = (localT: number, startVisible: boolean) =>
     reduceMotion
@@ -165,10 +190,13 @@ export function getCycleForScrollMachine(
 
   const p = state.transitionProgress;
   const outgoingIndex = state.cardIndex;
-  const incomingIndex =
-    state.status === "playing-forward"
-      ? state.cardIndex + 1
-      : state.cardIndex - 1;
+  const direction = state.status === "playing-forward" ? 1 : -1;
+  const incomingIndex = wrap
+    ? (neighborCardIndex(outgoingIndex, direction, cardCount, true) ??
+      outgoingIndex)
+    : direction === 1
+      ? outgoingIndex + 1
+      : outgoingIndex - 1;
 
   // First half: outgoing dissolve from mid-hold toward empty buffer.
   if (p < 0.5) {
@@ -184,7 +212,7 @@ export function getCycleForScrollMachine(
   const localP = (p - 0.5) / 0.5;
   const localT = 0.05 + localP * 0.25;
   return {
-    cardIndex: Math.max(0, incomingIndex),
+    cardIndex: wrap ? incomingIndex : Math.max(0, incomingIndex),
     cycle: resolve(localT, incomingIndex === 0),
   };
 }

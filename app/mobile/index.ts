@@ -17,6 +17,7 @@ export {
   hasSeenMobileCardGuide,
   markMobileCardGuideSeen,
 } from "./cardGuideStorage";
+export { MobileCardNav } from "./MobileCardNav";
 export {
   MobileCardGuideArrows,
   MobileCardGuideTip,

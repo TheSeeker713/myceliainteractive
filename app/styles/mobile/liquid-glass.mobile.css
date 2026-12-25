@@ -28,13 +28,20 @@
   }
 
   .liquid-glass-card-content--stage {
-    max-height: calc(100dvh - var(--header-h) - 5rem);
+    max-height: calc(100dvh - var(--header-h) - 8.75rem);
     touch-action: pan-y;
   }
 
-  /* Room for first-visit chevrons outside the card text. */
+  /* Keep the swipe bar under the card, never over card copy. */
   .liquid-glass-sticky-stage {
-    padding-inline: 2.5rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.75rem;
+    align-content: start;
+  }
+
+  .mycelia-card-nav {
+    justify-self: center;
+    width: min(100%, 22rem);
   }
 
   /* Prefer JS horizontal drag over browser back-swipe while on the card shell. */

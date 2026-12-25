@@ -93,6 +93,45 @@ describe("Liminal Sin public access removal", () => {
     expect(video).toContain('key="liminal-sin-prototype-loop"');
   });
 
+  it("describes live NPCs without naming models, vendors, or a local stack", () => {
+    const pipeline = read("app/ls/LiminalSinPipeline.tsx");
+    expect(pipeline).toContain("How the live NPCs work");
+    expect(pipeline).toContain(
+      "Jason, Josh, and Audrey are live characters powered by real-time AI.",
+    );
+    expect(pipeline).toContain(
+      "Each of them responds on their own. Their lines come from who they are",
+    );
+    expect(pipeline).toContain(
+      "The new version is planned for Unity Engine first.",
+    );
+    expect(pipeline).toContain(
+      "LIMINAL SIN&trade; is a work of interactive fiction.",
+    );
+
+    const banned = [
+      "Whisper",
+      "Qwen3",
+      "Kokoro",
+      "Pipecat",
+      "LiteLLM",
+      "open-weight",
+      "local connection",
+    ];
+    const publicFiles = walk(join(process.cwd(), "app")).filter(
+      (file) =>
+        /\.(ts|tsx)$/.test(file) &&
+        !file.endsWith(".test.ts") &&
+        !file.includes(`${join("app", "ls", "game")}`),
+    );
+    for (const file of publicFiles) {
+      const text = readFileSync(file, "utf8");
+      for (const phrase of banned) {
+        expect(text, `${file} still contains ${phrase}`).not.toContain(phrase);
+      }
+    }
+  });
+
   it("closes POST /api/signup without removing token endpoints", () => {
     const worker = read("workers/signup-api.ts");
     expect(worker).toContain("status: 410");

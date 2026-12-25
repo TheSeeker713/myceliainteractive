@@ -104,7 +104,7 @@ npm run deploy:dry-run
 - `assets.run_worker_first` is `true` so the Worker can canonicalize hosts and attach security headers on HTML 200 responses. Static assets are otherwise served before the Worker.
 - The Worker redirects `http://` and apex `myceliainteractive.com` requests to `https://www.myceliainteractive.com`.
 - `public/_headers` repeats the Worker security headers and sets `Cache-Control: public, max-age=31536000, immutable` on `/_next/static/*`.
-- `public/_redirects` documents the same HTTPS `www` canonicalization for asset-first responses.
+- Canonical HTTPS `www` redirects are handled in the Worker. `public/_redirects` is not used, because Workers static assets reject non-relative redirect entries.
 - Content-Security-Policy stays deferred until game origins are enumerated, matching the Worker comment.
 - Cloudflare dashboard **Always Use HTTPS** and any zone redirect rules are separate from this repo. Do not change those dashboard settings without Jeremy's approval. If zone HTTP still returns 200 after deploy, enable Always Use HTTPS in the dashboard.
 

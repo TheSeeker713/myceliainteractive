@@ -25,10 +25,13 @@ describe("step 11 UI polish", () => {
     expect(projects).not.toContain("bg-black/15");
   });
 
-  it("keeps homepage mobile chevrons off card text", () => {
+  it("keeps homepage mobile swipe controls off card text", () => {
     const guide = read("app/styles/mobile/card-guide.css");
-    expect(guide).toContain("left: -1.7rem");
-    expect(guide).toContain("right: -1.7rem");
+    const stage = read("app/components/motion/MyceliaCardStage.tsx");
+    const nav = read("app/mobile/MobileCardNav.tsx");
+    expect(guide).toContain(".mycelia-card-nav");
+    expect(stage).toContain("MobileCardNav");
+    expect(nav).toContain("Swipe left or right");
   });
 
   it("uses a compact panel layout on /contact", () => {

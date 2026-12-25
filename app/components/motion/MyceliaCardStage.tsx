@@ -5,20 +5,12 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type ReactNode,
 } from "react";
 import { useIsMobileViewport } from "@/app/mobile";
-import { callMobileSafe, runMobileSafe } from "@/app/mobile/guardMobile";
-import {
-  hasSeenMobileCardGuide,
-  markMobileCardGuideSeen,
-} from "@/app/mobile/cardGuideStorage";
-import {
-  MobileCardGuideArrows,
-  MobileCardGuideTip,
-} from "@/app/mobile/MobileCardGuide";
+import { callMobileSafe } from "@/app/mobile/guardMobile";
+import { MobileCardNav } from "@/app/mobile/MobileCardNav";
 import { MobileFeatureErrorBoundary } from "@/app/mobile/MobileFeatureErrorBoundary";
 import type { CardCycleState } from "./cardCycle";
 import {
@@ -298,19 +290,6 @@ type MyceliaCardStageProps = {
   reduceMotion: boolean;
 };
 
-function subscribeGuideStorage() {
-  return () => {};
-}
-
-function getGuideSeenSnapshot() {
-  return hasSeenMobileCardGuide();
-}
-
-function getGuideSeenServerSnapshot() {
-  // Hide on SSR to avoid a flash of the tip before sessionStorage is readable.
-  return true;
-}
-
 export function MyceliaCardStage({
   panes,
   reduceMotion,
@@ -319,6 +298,7 @@ export function MyceliaCardStage({
   // Mobile uses the reduced-motion timing/curves for a simple fade only;
   // desktop glitch path is unchanged when isMobileViewport is false.
   const useFadeTransition = reduceMotion || isMobileViewport;
+  const wrapCards = isMobileViewport;
   const rootRef = useRef<HTMLDivElement>(null);
   const machineRef = useRef<ScrollMachineState>(createScrollMachineState(0));
   const wheelGestureRef = useRef<WheelGestureState>(createWheelGestureState());
@@ -328,55 +308,28 @@ export function MyceliaCardStage({
     createScrollMachineState(0),
   );
   const [liveMessage, setLiveMessage] = useState("");
-  const guideSeenSession = useSyncExternalStore(
-    subscribeGuideStorage,
-    getGuideSeenSnapshot,
-    getGuideSeenServerSnapshot,
-  );
-  const [guideDismissed, setGuideDismissed] = useState(false);
-  const [guideFading, setGuideFading] = useState(false);
-  const guideFadingRef = useRef(false);
-  const guideDismissedRef = useRef(false);
   const dragCommitLockRef = useRef(false);
   const dragSettleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Clear off-screen drag transform only after fade swaps to the incoming pane. */
   const pendingDragClearRef = useRef(false);
-  const guideFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const getStageCard = () =>
     (rootRef.current?.querySelector(
       ".mycelia-card-drag-layer",
     ) as HTMLElement | null) ?? null;
 
-  const dismissMobileCardGuide = () => {
-    if (
-      guideSeenSession ||
-      guideDismissedRef.current ||
-      guideFadingRef.current
-    ) {
-      return;
-    }
-    guideFadingRef.current = true;
-    setGuideFading(true);
-    runMobileSafe("card-guide-mark-seen", () => {
-      markMobileCardGuideSeen();
-    });
-    if (guideFadeTimerRef.current != null) {
-      clearTimeout(guideFadeTimerRef.current);
-    }
-    guideFadeTimerRef.current = setTimeout(() => {
-      guideDismissedRef.current = true;
-      setGuideDismissed(true);
-      setGuideFading(false);
-      guideFadingRef.current = false;
-      guideFadeTimerRef.current = null;
-    }, 280);
+  const stepCard = (direction: 1 | -1) => {
+    if (dragCommitLockRef.current) return;
+    const next = applyScrollIntent(
+      machineRef.current,
+      direction,
+      panes.length,
+      wrapCards,
+    );
+    if (next === machineRef.current) return;
+    machineRef.current = next;
+    setMachine(next);
   };
-  const dismissMobileCardGuideRef = useRef(dismissMobileCardGuide);
-
-  useEffect(() => {
-    dismissMobileCardGuideRef.current = dismissMobileCardGuide;
-  });
 
   useEffect(() => {
     const root = rootRef.current;
@@ -404,6 +357,7 @@ export function MyceliaCardStage({
           elapsed,
           panes.length,
           useFadeTransition,
+          wrapCards,
         );
         if (next !== current) {
           machineRef.current = next;
@@ -429,7 +383,7 @@ export function MyceliaCardStage({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [panes.length, useFadeTransition]);
+  }, [panes.length, useFadeTransition, wrapCards]);
 
   useEffect(() => {
     const getCardRect = () =>
@@ -442,6 +396,7 @@ export function MyceliaCardStage({
         machineRef.current,
         direction,
         panes.length,
+        wrapCards,
       );
       if (next === machineRef.current) return;
       machineRef.current = next;
@@ -453,6 +408,7 @@ export function MyceliaCardStage({
         machineRef.current,
         direction,
         panes.length,
+        wrapCards,
       );
       if (next === machineRef.current) return;
       machineRef.current = next;
@@ -550,10 +506,6 @@ export function MyceliaCardStage({
                 vh,
                 true,
               );
-              // First successful dismiss on the hero card hides arrows + tip together.
-              if (machineRef.current.cardIndex === 0) {
-                dismissMobileCardGuideRef.current();
-              }
               clearSettleTimer();
               dragSettleTimerRef.current = setTimeout(() => {
                 // Commit while still off-screen; rAF clears transform at p≥0.5.
@@ -597,10 +549,6 @@ export function MyceliaCardStage({
       window.addEventListener("keydown", onKeyDown);
       return () => {
         clearSettleTimer();
-        if (guideFadeTimerRef.current != null) {
-          clearTimeout(guideFadeTimerRef.current);
-          guideFadeTimerRef.current = null;
-        }
         dragCommitLockRef.current = false;
         pendingDragClearRef.current = false;
         clearCardDragTransform(getStageCard());
@@ -702,7 +650,7 @@ export function MyceliaCardStage({
       window.removeEventListener("touchcancel", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [panes.length, isMobileViewport]);
+  }, [panes.length, isMobileViewport, wrapCards]);
 
   useEffect(() => {
     const paneIds = panes.map((pane) => pane.id);
@@ -766,13 +714,10 @@ export function MyceliaCardStage({
   const { cardIndex, cycle } = getCycleForScrollMachine(
     machine,
     useFadeTransition,
+    panes.length,
+    wrapCards,
   );
   const pane = panes[cardIndex];
-  const showMobileCardGuide =
-    isMobileViewport &&
-    cardIndex === 0 &&
-    !guideSeenSession &&
-    (!guideDismissed || guideFading);
 
   useEffect(() => {
     if (machine.status !== "holding") return;
@@ -830,15 +775,16 @@ export function MyceliaCardStage({
             cardIndex={cardIndex}
             holding={machine.status === "holding"}
           />
-          {showMobileCardGuide ? (
-            <MobileFeatureErrorBoundary feature="card-guide-arrows">
-              <MobileCardGuideArrows fading={guideFading} />
-            </MobileFeatureErrorBoundary>
-          ) : null}
         </div>
-        {showMobileCardGuide ? (
-          <MobileFeatureErrorBoundary feature="card-guide-tip">
-            <MobileCardGuideTip fading={guideFading} />
+        {isMobileViewport ? (
+          <MobileFeatureErrorBoundary feature="card-nav">
+            <MobileCardNav
+              index={cardIndex}
+              total={panes.length}
+              disabled={machine.status !== "holding"}
+              onPrev={() => stepCard(-1)}
+              onNext={() => stepCard(1)}
+            />
           </MobileFeatureErrorBoundary>
         ) : null}
       </div>
