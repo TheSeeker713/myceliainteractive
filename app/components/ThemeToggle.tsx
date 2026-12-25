@@ -9,10 +9,10 @@ import {
   writeStoredThemeChoice,
 } from "@/app/theme/themePreference";
 
-const OPTIONS: { id: ThemeChoice; label: string; shortLabel: string }[] = [
-  { id: "system", label: "System", shortLabel: "Auto" },
-  { id: "light", label: "Lightside", shortLabel: "Light" },
-  { id: "dark", label: "Darkside", shortLabel: "Dark" },
+const OPTIONS: { id: ThemeChoice; label: string }[] = [
+  { id: "system", label: "System" },
+  { id: "light", label: "Lightside" },
+  { id: "dark", label: "Darkside" },
 ];
 
 const listeners = new Set<() => void>();
@@ -106,13 +106,12 @@ export function ThemeToggle() {
             }}
             className={
               selected
-                ? "inline-flex items-center justify-center min-h-10 px-2 sm:px-2.5 rounded-md text-[0.65rem] sm:text-xs font-semibold tracking-wide text-studio-text bg-[color:var(--theme-utility-bg-active)] shadow-sm"
-                : "inline-flex items-center justify-center min-h-10 px-2 sm:px-2.5 rounded-md text-[0.65rem] sm:text-xs font-semibold tracking-wide text-studio-text-muted hover:text-studio-text"
+                ? "inline-flex items-center justify-center min-h-10 px-1.5 sm:px-2.5 rounded-md text-xs font-semibold tracking-wide text-studio-text bg-[color:var(--theme-utility-bg-active)] shadow-sm"
+                : "inline-flex items-center justify-center min-h-10 px-1.5 sm:px-2.5 rounded-md text-xs font-semibold tracking-wide text-studio-text-muted hover:text-studio-text"
             }
             aria-label={`Theme: ${option.label}`}
           >
-            <span className="md:hidden">{option.shortLabel}</span>
-            <span className="hidden md:inline">{option.label}</span>
+            {option.label}
           </button>
         );
       })}

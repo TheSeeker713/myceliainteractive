@@ -63,7 +63,7 @@ function DesktopNavLabel({
   return (
     <>
       {Icon ? <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" /> : null}
-      <span className="text-[0.65rem] font-medium leading-tight text-center tracking-wide">
+      <span className="text-xs font-medium leading-tight text-center tracking-wide">
         {item.label}
       </span>
     </>

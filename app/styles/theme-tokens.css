@@ -11,10 +11,10 @@
   --studio-bg-muted: #f4f2ee;
   --studio-surface: #ffffff;
   --studio-text: #171717;
-  --studio-text-muted: #5c5c5c;
+  --studio-text-muted: #3f3f3f;
   --studio-border: rgba(0, 0, 0, 0.08);
-  --studio-accent: #2d6a7e;
-  --studio-accent-hover: #245a6b;
+  --studio-accent: #1a4856;
+  --studio-accent-hover: #143944;
   --studio-accent-light: #e8f4f8;
   --studio-accent-fg: #ffffff;
 
@@ -22,10 +22,10 @@
   --color-studio-bg-muted: #f4f2ee;
   --color-studio-surface: #ffffff;
   --color-studio-text: #171717;
-  --color-studio-text-muted: #5c5c5c;
+  --color-studio-text-muted: #3f3f3f;
   --color-studio-border: rgba(0, 0, 0, 0.08);
-  --color-studio-accent: #2d6a7e;
-  --color-studio-accent-hover: #245a6b;
+  --color-studio-accent: #1a4856;
+  --color-studio-accent-hover: #143944;
   --color-studio-accent-light: #e8f4f8;
 
   --color-studio-text-on-glass: #0f0f14;
@@ -75,9 +75,9 @@
 
   /* —— Liquid glass (exact prior hardcoded lightside values) —— */
   --lg-card-color: #0a1214;
-  --lg-card-fill-0: rgba(255, 255, 255, 0.56);
-  --lg-card-fill-1: rgba(255, 255, 255, 0.31);
-  --lg-card-fill-2: rgba(210, 236, 240, 0.35);
+  --lg-card-fill-0: rgba(255, 255, 255, 0.88);
+  --lg-card-fill-1: rgba(255, 255, 255, 0.86);
+  --lg-card-fill-2: rgba(210, 236, 240, 0.85);
   --lg-card-border: rgba(255, 255, 255, 0.65);
   --lg-card-shadow-0: rgba(2, 10, 14, 0.48);
   --lg-card-shadow-1: rgba(2, 10, 14, 0.34);
@@ -130,7 +130,7 @@
   --lg-noise-a: rgba(255, 60, 110, 0.35);
   --lg-noise-b: rgba(30, 230, 255, 0.32);
 
-  --lg-studio-card-bg: rgba(255, 255, 255, 0.72);
+  --lg-studio-card-bg: rgba(255, 255, 255, 0.88);
   --lg-studio-card-shadow: rgba(0, 0, 0, 0.03);
   --lg-studio-card-hover-shadow: rgba(45, 106, 126, 0.06);
 

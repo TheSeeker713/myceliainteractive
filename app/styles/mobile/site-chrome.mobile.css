@@ -38,28 +38,25 @@
   }
 }
 
-/* ≤767px: compress theme cluster so A11y + hamburger stay discoverable */
+/* ≤767px: keep System / Lightside / Darkside readable at 12 px. */
 @media (max-width: 767px) {
   .site-header-theme-cluster {
-    max-width: 7.25rem;
-    overflow: hidden;
+    max-width: none;
+    overflow: visible;
   }
 
   .site-header-theme-cluster button {
     min-width: 0;
-    padding-inline: 0.25rem;
-    font-size: 0.55rem;
+    padding-inline: 0.3rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
   }
 }
 
-/* ≤360px: further compress on the narrowest phones */
+/* ≤360px: keep 12 px labels; tighten padding only. */
 @media (max-width: 360px) {
-  .site-header-theme-cluster {
-    max-width: 6.5rem;
-  }
-
   .site-header-theme-cluster button {
-    padding-inline: 0.15rem;
-    font-size: 0.5rem;
+    padding-inline: 0.2rem;
+    font-size: 0.75rem;
   }
 }

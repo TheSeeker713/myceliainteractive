@@ -3,25 +3,26 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Part 2a: Lightside token values must match the pre-extraction hardcoded palette.
- * Guards against accidental drift that would break the visual no-op.
+ * Lightside token values. Step 11 raised glass fills and darkened muted/accent
+ * so link and muted text stay at WCAG AA on translucent glass.
  */
 const EXPECTED_LIGHTSIDE = {
   "--lg-card-color": "#0a1214",
   "--lg-kicker": "#0f4f5f",
   "--lg-title": "#071014",
   "--lg-body": "#132428",
-  "--lg-card-fill-0": "rgba(255, 255, 255, 0.56)",
-  "--lg-card-fill-1": "rgba(255, 255, 255, 0.31)",
-  "--lg-card-fill-2": "rgba(210, 236, 240, 0.35)",
+  "--lg-card-fill-0": "rgba(255, 255, 255, 0.88)",
+  "--lg-card-fill-1": "rgba(255, 255, 255, 0.86)",
+  "--lg-card-fill-2": "rgba(210, 236, 240, 0.85)",
   "--lg-card-border": "rgba(255, 255, 255, 0.65)",
   "--studio-text": "#171717",
-  "--studio-accent": "#2d6a7e",
+  "--studio-accent": "#1a4856",
+  "--studio-text-muted": "#3f3f3f",
   "--theme-body-wash-0": "#e8f4f8",
   "--theme-body-wash-1": "#fafaf8",
 } as const;
 
-describe("theme-tokens lightside (2a visual no-op)", () => {
+describe("theme-tokens lightside (step 11 contrast)", () => {
   const css = readFileSync(
     join(process.cwd(), "app/styles/theme-tokens.css"),
     "utf8",
@@ -118,13 +119,14 @@ describe("theme-tokens darkside contrast (step 5)", () => {
     );
   });
 
-  it("keeps Lightside scrim transparent and glass fills unchanged", () => {
+  it("keeps Lightside scrim transparent and raises glass fills for contrast", () => {
     const light = extractBlock(css, ":root {");
     expect(light).toMatch(/--theme-atmosphere-scrim\s*:\s*transparent\s*;/);
     expect(light).toMatch(
-      /--lg-card-fill-0\s*:\s*rgba\(255, 255, 255, 0\.56\)\s*;/,
+      /--lg-card-fill-0\s*:\s*rgba\(255, 255, 255, 0\.88\)\s*;/,
     );
-    expect(light).toMatch(/--studio-accent\s*:\s*#2d6a7e\s*;/);
+    expect(light).toMatch(/--studio-accent\s*:\s*#1a4856\s*;/);
+    expect(light).toMatch(/--studio-text-muted\s*:\s*#3f3f3f\s*;/);
     expect(light).toMatch(/--studio-accent-fg\s*:\s*#ffffff\s*;/);
   });
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <LiquidGlassPage>
-      <LiquidGlassSurface variant="fill" trackPointer>
+      <LiquidGlassSurface variant="panel" trackPointer>
         <div className="mb-6 flex items-center justify-end">
           <Link
             href="/"

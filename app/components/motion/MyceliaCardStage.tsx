@@ -78,6 +78,74 @@ export type MyceliaCardPane = {
   content: ReactNode;
 };
 
+function StageOverflowCue({
+  cardIndex,
+  holding,
+}: {
+  cardIndex: number;
+  holding: boolean;
+}) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!holding) {
+      startTransition(() => setVisible(false));
+      return;
+    }
+
+    const ports = Array.from(
+      document.querySelectorAll(".liquid-glass-card-content--stage"),
+    ) as HTMLElement[];
+    const port =
+      ports.find(
+        (candidate) =>
+          !candidate.closest("[inert], [aria-hidden='true']"),
+      ) ?? ports[0] ?? null;
+    if (!port) {
+      startTransition(() => setVisible(false));
+      return;
+    }
+
+    const update = () => {
+      const overflow = port.scrollHeight - port.clientHeight > 8;
+      const atBottom =
+        port.scrollTop + port.clientHeight >= port.scrollHeight - 8;
+      startTransition(() => setVisible(overflow && !atBottom));
+    };
+
+    update();
+    const frame = requestAnimationFrame(update);
+    port.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(port);
+    if (port.firstElementChild) observer.observe(port.firstElementChild);
+    const images = Array.from(port.querySelectorAll("img"));
+    for (const image of images) {
+      image.addEventListener("load", update);
+    }
+    const mutations = new MutationObserver(update);
+    mutations.observe(port, { childList: true, subtree: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      port.removeEventListener("scroll", update);
+      observer.disconnect();
+      mutations.disconnect();
+      for (const image of images) {
+        image.removeEventListener("load", update);
+      }
+    };
+  }, [cardIndex, holding]);
+
+  if (!visible) return null;
+
+  return (
+    <>
+      <div className="mycelia-stage-overflow-fade" aria-hidden="true" />
+      <p className="mycelia-stage-overflow-cue">Scroll for more</p>
+    </>
+  );
+}
+
 function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   if (target.isContentEditable) return true;
@@ -758,6 +826,10 @@ export function MyceliaCardStage({
           >
             {pane?.content}
           </GlitchPane>
+          <StageOverflowCue
+            cardIndex={cardIndex}
+            holding={machine.status === "holding"}
+          />
           {showMobileCardGuide ? (
             <MobileFeatureErrorBoundary feature="card-guide-arrows">
               <MobileCardGuideArrows fading={guideFading} />

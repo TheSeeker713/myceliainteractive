@@ -125,3 +125,38 @@ describe("Darkside token contrast on worst-case white atmosphere", () => {
     expect(verdict.passesAa).toBe(true);
   });
 });
+
+describe("Lightside token contrast on worst-case black atmosphere", () => {
+  const black = { r: 0, g: 0, b: 0 };
+  const glass = flatten({ r: 255, g: 255, b: 255, a: 0.86 }, black);
+  const fill2 = flatten({ r: 210, g: 236, b: 240, a: 0.85 }, black);
+  const inner = flatten({ r: 255, g: 255, b: 255, a: 0.3 }, glass);
+
+  const samples: Array<[string, { r: number; g: number; b: number }, typeof glass]> =
+    [
+      ["muted", hex("#3f3f3f"), glass],
+      ["accent", hex("#1a4856"), glass],
+      ["body", hex("#14141e"), glass],
+      ["muted on fill-2", hex("#3f3f3f"), fill2],
+      ["accent on fill-2", hex("#1a4856"), fill2],
+      ["muted on inner card", hex("#3f3f3f"), inner],
+      ["accent on inner card", hex("#1a4856"), inner],
+      ["hero body", hex("#14141e"), glass],
+    ];
+
+  for (const [name, fg, bg] of samples) {
+    it(`keeps Lightside ${name} at WCAG AA 4.5:1`, () => {
+      const verdict = evaluateAa(contrastRatio(fg, bg), false);
+      expect(verdict.passesAa).toBe(true);
+      expect(verdict.ratio).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  it("keeps Lightside primary button text at WCAG AA 4.5:1", () => {
+    const verdict = evaluateAa(
+      contrastRatio(hex("#ffffff"), hex("#1a4856")),
+      false,
+    );
+    expect(verdict.passesAa).toBe(true);
+  });
+});

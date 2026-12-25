@@ -24,7 +24,7 @@ export function HeroContent() {
 
         <p
           data-lg-hero
-          className="max-w-prose mx-auto text-[clamp(1rem,2.5vw,1.25rem)] text-[var(--color-studio-body-on-glass)]/78 leading-relaxed text-balance"
+          className="max-w-prose mx-auto text-[clamp(1rem,2.5vw,1.25rem)] text-[var(--color-studio-body-on-glass)] leading-relaxed text-balance"
         >
           Immersive interactive entertainment where the audience participates.
           Characters hear you. Stories respond in real time. The S33k3r is a

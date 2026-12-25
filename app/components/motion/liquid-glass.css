@@ -482,6 +482,39 @@
   overscroll-behavior: contain;
 }
 
+.mycelia-stage-overflow-fade {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.75rem;
+  border-radius: 0 0 1.75rem 1.75rem;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--lg-card-fill-0)
+  );
+  z-index: 2;
+}
+
+.mycelia-stage-overflow-cue {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  z-index: 3;
+  margin: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-inset-border);
+  background: var(--theme-inset-bg-strong);
+  color: var(--studio-text);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
 /* Keep desktop stage cards above the sticky footer. */
 @media (min-width: 768px) {
   .liquid-glass-card-content--stage {

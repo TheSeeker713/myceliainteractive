@@ -5,7 +5,7 @@ import { SceneCard } from "@/app/components/studio/SceneCard";
 
 export function ContactContent() {
   return (
-    <SceneCard className="space-y-4 text-studio-text-muted">
+    <SceneCard className="mx-auto max-w-2xl space-y-4 text-studio-text-muted">
       <h1 className="font-semibold text-studio-text">Contact</h1>
       <p className="liquid-glass-body">
         <span className="font-medium text-studio-text">General inquiries:</span>{" "}
