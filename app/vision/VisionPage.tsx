@@ -18,7 +18,8 @@ export function VisionPage() {
         </h1>
         <p className="mt-6 liquid-glass-body text-studio-text-muted max-w-2xl leading-relaxed">
           Where Mycelia Interactive is headed over the next 10 years, grounded
-          in the real-time AI systems we are building today.
+          in the films, stories, video production, interactive series, and
+          AI-powered projects we are building today.
         </p>
       </LiquidGlassSurface>
 
@@ -28,11 +29,13 @@ export function VisionPage() {
         </h2>
         <div className="space-y-4 liquid-glass-body text-studio-text-muted">
           <p>
-            Mycelia Interactive is building live AI interactive narrative and
-            agentic systems, where audience voice, vision, and behavior reshape
-            story in real time. Liminal Sin is the 2027 priority. The S33k3r
-            Transmission is an ongoing Mycelia Interactive series. KAIA remains
-            in pre-production for a full-spectrum neurodivergent user base.
+            Mycelia Interactive is an independent creative and media studio. Our
+            foundation is original film, video production, storytelling,
+            interactive series, a place to find our characters and products, and
+            AI-powered experiences. Liminal Sin, our interactive TV series, is
+            the 2027 priority. The S33k3r Transmission is an ongoing Mycelia
+            Interactive series. KAIA remains in pre-production as a gamified AI
+            productivity app for neurodivergent users.
           </p>
           <p>
             Altered Imagination Studios produces daily AI video. Studio 25 Films
@@ -41,9 +44,8 @@ export function VisionPage() {
             and products together in one website and marketplace.
           </p>
           <p>
-            Entertainment is where we put those systems to work: low-latency
-            inference, generative media orchestration, and human-centered agent
-            design in live, participatory experiences.
+            Across all of this, every project stays original: our own characters,
+            our own worlds, and work people can watch, follow, and enjoy.
           </p>
         </div>
       </LiquidGlassSurface>

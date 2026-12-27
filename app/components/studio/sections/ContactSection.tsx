@@ -26,7 +26,7 @@ export function ContactContent() {
       </p>
       <p className="liquid-glass-body">
         <span className="font-medium text-studio-text">
-          Interactive experience:
+          The S33k3r series:
         </span>{" "}
         <a
           href="https://www.thes33k3r.com"

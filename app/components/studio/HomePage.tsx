@@ -11,32 +11,19 @@ import { PROJECTS } from "@/app/components/studio/data";
 
 export function HomePage() {
   const { reduceMotion } = useMyceliaReduceMotion();
-  const [liminalSin, s33k3r, kaia, ais] = PROJECTS;
 
   const panes = useMemo(
     () => [
       { label: "Hero", content: <HeroContent /> },
       { label: "About", content: <AboutContent /> },
       { label: "Mission", content: <MissionContent /> },
-      {
-        id: "projects",
-        label: liminalSin.name,
-        content: <ProjectSceneContent project={liminalSin} />,
-      },
-      {
-        label: s33k3r.name,
-        content: <ProjectSceneContent project={s33k3r} />,
-      },
-      {
-        label: kaia.name,
-        content: <ProjectSceneContent project={kaia} />,
-      },
-      {
-        label: ais.name,
-        content: <ProjectSceneContent project={ais} />,
-      },
+      ...PROJECTS.map((project, index) => ({
+        ...(index === 0 ? { id: "projects" } : {}),
+        label: project.name,
+        content: <ProjectSceneContent project={project} />,
+      })),
     ],
-    [liminalSin, s33k3r, kaia, ais],
+    [],
   );
 
   return <MyceliaCardStage panes={panes} reduceMotion={reduceMotion} />;

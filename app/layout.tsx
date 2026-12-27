@@ -37,9 +37,9 @@ const dyslexiaFont = Atkinson_Hyperlegible({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.myceliainteractive.com"),
-  title: "Mycelia Interactive LLC | Interactive Entertainment",
+  title: "Mycelia Interactive LLC | Creative & Media Studio",
   description:
-    "Mycelia Interactive LLC develops original interactive entertainment where audiences participate in real time. Characters hear you, stories respond through AI-driven voice and vision systems.",
+    "Mycelia Interactive LLC is an independent creative and media studio developing original films, video production, stories, interactive experiences, games, music, and AI-powered projects.",
   authors: [{ name: "Mycelia Interactive LLC" }],
   creator: "Mycelia Interactive LLC",
   alternates: {
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://www.myceliainteractive.com",
-    title: "Mycelia Interactive LLC | Interactive Entertainment",
+    title: "Mycelia Interactive LLC | Creative & Media Studio",
     description:
-      "Original interactive entertainment across film, games, music, and immersive experiences.",
+      "An independent creative and media studio developing original films, video production, stories, interactive experiences, games, music, and AI-powered projects.",
     siteName: "Mycelia Interactive LLC",
     images: [
       {

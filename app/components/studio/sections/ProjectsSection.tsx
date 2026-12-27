@@ -78,6 +78,7 @@ function ProjectMobileMedia({ project }: { project: ProjectItem }) {
 
 function ProjectLink({ project }: { project: ProjectItem }) {
   if (!project.href) {
+    if (project.name !== "KAIA") return null;
     return (
       <p
         data-lg-kicker

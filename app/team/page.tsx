@@ -9,12 +9,12 @@ import { TeamContent } from "@/app/components/studio/sections/TeamSection";
 export const metadata: Metadata = {
   title: "Team | Mycelia Interactive LLC",
   description:
-    "Meet the two-person founding team behind Mycelia Interactive LLC, building real-time AI-driven interactive entertainment from Albuquerque, New Mexico.",
+    "Meet the two-person founding team behind Mycelia Interactive LLC, an independent creative and media studio based in Albuquerque, New Mexico.",
   alternates: { canonical: "/team" },
   openGraph: {
     title: "Team | Mycelia Interactive LLC",
     description:
-      "The two-person founding team building real-time AI-driven interactive entertainment from Albuquerque, New Mexico.",
+      "The two-person founding team behind Mycelia Interactive LLC, an independent creative and media studio based in Albuquerque, New Mexico.",
     url: "https://www.myceliainteractive.com/team",
   },
 };

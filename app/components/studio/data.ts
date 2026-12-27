@@ -4,7 +4,7 @@ export const PROJECTS = [
     featured: true,
     image: "/assets/images/Liminal_Sin_Title.jpg",
     description:
-      "An interactive TV series with live agentic NPCs, planned for Unity Engine first. Episode 1 is in pre-production. The page also has the early 2026 prototype from the Gemini Live Agent Challenge.",
+      "An interactive TV series where the characters are live and can respond to you. Episode 1 is in pre-production, and the page also has our early 2026 prototype.",
     href: "/ls",
     external: false,
     linkLabel: "View Liminal Sin",
@@ -13,7 +13,7 @@ export const PROJECTS = [
     name: "The S33k3r Transmission",
     image: "/assets/images/S33k3r_Card.webp",
     description:
-      "An ongoing Mycelia Interactive series: a fully functional ARG and FMV interactive music video experience on a public platform.",
+      "An ongoing Mycelia Interactive series that mixes a mystery you can follow online with interactive music videos.",
     href: "https://www.thes33k3r.com",
     external: true,
     linkLabel: "Visit The S33k3r",
@@ -22,7 +22,7 @@ export const PROJECTS = [
     name: "KAIA",
     image: "/assets/images/KAIA_Card.webp",
     description:
-      "Keep At It, Always: a gamified AI productivity SaaS for neurodivergent users. Persistent adaptive avatar companion, habit loops, and executive-function scaffolding. Pre-production; designed as a subscription-ready platform built on the same real-time agent architecture as Liminal Sin.",
+      "Keep At It, Always: a gamified AI productivity app for neurodivergent users. It pairs you with an avatar companion that adapts over time and helps with habits and getting things done. KAIA is still in pre-production.",
     href: null,
     external: false,
   },
@@ -30,10 +30,36 @@ export const PROJECTS = [
     name: "Altered Imagination Studios",
     video: "/assets/video/ais_clip.webm",
     description:
-      "A daily AI video content brand operating under the Mycelia Interactive umbrella: production output and live pipeline development for AI video generation.",
+      "A daily AI video and visual content brand under the Mycelia Interactive umbrella.",
     href: "https://www.facebook.com/alteredimaginationstudios/",
     external: true,
     linkLabel: "Visit on Facebook",
+  },
+  {
+    name: "Studio 25 Films",
+    image: "/channels/studio-25-films.webp",
+    description:
+      "Our film, documentary, and video production company. Studio 25 Films makes films and videos without AI.",
+    href: "https://www.studio25films.com",
+    external: true,
+    linkLabel: "Visit Studio 25 Films",
+  },
+  {
+    name: "The Adventures of Lint",
+    image: "/assets/images/Lint_Card.svg",
+    description:
+      "An original story and animation project from Mycelia Interactive.",
+    href: null,
+    external: false,
+  },
+  {
+    name: "DigiArtifact",
+    image: "/channels/digiartifact.webp",
+    description:
+      "A website and marketplace that brings together Mycelia Interactive's characters, stories, and products.",
+    href: "https://www.digiartifact.com",
+    external: true,
+    linkLabel: "Visit DigiArtifact",
   },
 ] as const;
 
@@ -81,7 +107,7 @@ export const TEAM = [
     name: "Jeremy Robards",
     role: "Co-founder · CTO, CAIO, CCO",
     detail:
-      "Leads product development, agentic AI workflows, AI engineering, and immersive, interactive entertainment experiences. Full-stack development.",
+      "Leads product development, AI engineering, and original film, story, and interactive projects across the studio. Full-stack development.",
     email: "jeremy@myceliainteractive.com",
   },
 ] as const;

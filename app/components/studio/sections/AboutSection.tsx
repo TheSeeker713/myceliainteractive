@@ -26,15 +26,15 @@ export function AboutContent() {
       <h2 className="liquid-glass-title font-semibold text-studio-text normal-case tracking-normal">
         About
       </h2>
-      <p className="liquid-glass-body max-md:hidden">
-        Mycelia Interactive LLC is an entertainment company developing
-        original intellectual property across film, interactive experiences,
-        games, and music. Our defining focus is real-time AI-driven response
-        systems that use voice and vision: entertainment where audience
-        behavior shapes the experience as it unfolds.
+      <p className="liquid-glass-body">
+        Mycelia Interactive LLC is an independent creative and media studio.
+        We make original films, video production, stories, interactive
+        experiences, games, music, and AI-powered projects. That includes
+        Studio 25 Films, The Adventures of Lint, The S33k3r Transmission,
+        Altered Imagination Studios, DigiArtifact, Liminal Sin, and KAIA.
       </p>
       <p className="liquid-glass-body">
-        Every project we build is original — our own characters, our own worlds,
+        Every project we build is original. Our own characters, our own worlds,
         no licensed IP or fan adaptations.
       </p>
     </SceneCard>

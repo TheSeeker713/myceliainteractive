@@ -31,10 +31,12 @@ export function MissionContent() {
         Mission
       </h2>
       <p className="liquid-glass-body">
-        Our work is defined by one design principle: the audience participates.
-        We build real-time AI systems where voice, vision, and behavior reshape
-        narrative as it unfolds, starting with immersive interactive
-        entertainment as our proving ground.{" "}
+        We make original work people can watch, follow, and enjoy, across film
+        and video, storytelling, music and series, daily AI video, and
+        interactive experiences. Interactive AI, including Liminal Sin and
+        KAIA, is one major part of that work, alongside Studio 25 Films, The
+        Adventures of Lint, The S33k3r, Altered Imagination Studios, and
+        DigiArtifact.{" "}
         <Link
           href="/vision"
           className="text-studio-accent hover:underline font-medium"

@@ -26,9 +26,9 @@ export function HeroContent() {
           data-lg-hero
           className="max-w-prose mx-auto text-[clamp(1rem,2.5vw,1.25rem)] text-[var(--color-studio-body-on-glass)] leading-relaxed text-balance"
         >
-          Immersive interactive entertainment where the audience participates.
-          Characters hear you. Stories respond in real time. The S33k3r is a
-          Mycelia Interactive production and an ongoing series.
+          An independent creative and media studio. We make original films,
+          videos, stories, interactive experiences, games, music, and
+          AI-powered projects.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full relative z-10">
