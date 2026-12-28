@@ -28,7 +28,7 @@
   }
 
   .liquid-glass-card-content--stage {
-    max-height: calc(100dvh - var(--header-h) - 8.75rem);
+    max-height: calc(100dvh - var(--header-h) - 10.25rem);
     touch-action: pan-y;
   }
 

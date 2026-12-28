@@ -76,7 +76,7 @@ export function ThemeToggle() {
 
   return (
     <div
-      className="site-header-theme-cluster inline-flex min-h-11 items-stretch rounded-lg border border-[color:var(--theme-chrome-border)] bg-[color:var(--theme-utility-bg)] p-0.5 pointer-events-auto"
+      className="site-header-theme-cluster inline-flex min-h-11 items-stretch rounded-lg border border-[color:var(--theme-chrome-border)] bg-[color:var(--theme-utility-bg)] p-0 pointer-events-auto"
       role="radiogroup"
       aria-labelledby={labelId}
     >
@@ -106,8 +106,8 @@ export function ThemeToggle() {
             }}
             className={
               selected
-                ? "inline-flex items-center justify-center min-h-10 px-1.5 sm:px-2.5 rounded-md text-xs font-semibold tracking-wide text-studio-text bg-[color:var(--theme-utility-bg-active)] shadow-sm"
-                : "inline-flex items-center justify-center min-h-10 px-1.5 sm:px-2.5 rounded-md text-xs font-semibold tracking-wide text-studio-text-muted hover:text-studio-text"
+                ? "inline-flex items-center justify-center min-h-11 px-1.5 sm:px-2.5 rounded-md text-xs font-semibold tracking-wide text-studio-text bg-[color:var(--theme-utility-bg-active)] shadow-sm"
+                : "inline-flex items-center justify-center min-h-11 px-1.5 sm:px-2.5 rounded-md text-xs font-semibold tracking-wide text-studio-text-muted hover:text-studio-text"
             }
             aria-label={`Theme: ${option.label}`}
           >

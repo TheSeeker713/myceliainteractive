@@ -10,7 +10,7 @@ export function ContactContent() {
         <span className="font-medium text-studio-text">General inquiries:</span>{" "}
         <a
           href="mailto:contact@myceliainteractive.com"
-          className="text-studio-accent hover:underline"
+          className="inline-flex items-center min-h-11 text-studio-accent hover:underline"
         >
           contact@myceliainteractive.com
         </a>
@@ -19,7 +19,7 @@ export function ContactContent() {
         <span className="font-medium text-studio-text">Website:</span>{" "}
         <a
           href="https://www.myceliainteractive.com"
-          className="text-studio-accent hover:underline"
+          className="inline-flex items-center min-h-11 text-studio-accent hover:underline"
         >
           www.myceliainteractive.com
         </a>
@@ -32,7 +32,7 @@ export function ContactContent() {
           href="https://www.thes33k3r.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-studio-accent hover:underline"
+          className="inline-flex items-center min-h-11 text-studio-accent hover:underline"
         >
           www.thes33k3r.com
         </a>

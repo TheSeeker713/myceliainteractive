@@ -75,7 +75,7 @@ export function SiteHomeLogo() {
         ref={logoRef}
         href="/"
         aria-label="Mycelia Interactive LLC home"
-        className="site-home-logo group relative inline-flex items-center min-h-11 py-1 shrink-0 -ml-1 lg:ml-0"
+        className="site-home-logo group relative inline-flex items-center justify-center min-h-11 min-w-11 py-1 shrink-0 -ml-1 lg:ml-0"
       >
         <Image
           src="/assets/images/mi_logo.webp"

@@ -8,7 +8,7 @@ import { join } from "node:path";
  */
 const EXPECTED_LIGHTSIDE = {
   "--lg-card-color": "#0a1214",
-  "--lg-kicker": "#0f4f5f",
+  "--lg-kicker": "#0c4351",
   "--lg-title": "#071014",
   "--lg-body": "#132428",
   "--lg-card-fill-0": "rgba(255, 255, 255, 0.88)",

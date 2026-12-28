@@ -8,7 +8,7 @@
   gap: 0.5rem;
   width: min(100%, 22rem);
   margin-inline: auto;
-  margin-top: 0.7rem;
+  margin-top: 2.25rem;
   padding: 0.4rem 0.45rem;
   border-radius: 0.95rem;
   border: 1px solid var(--theme-inset-border);
@@ -63,6 +63,21 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.2;
+}
+
+/* Lightside: opaque bar and solid text so the swipe hint passes AA over the atmosphere. */
+html:not([data-theme="dark"]) .mycelia-card-nav {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e323a;
+}
+
+html:not([data-theme="dark"]) .mycelia-card-nav-hint,
+html:not([data-theme="dark"]) .mycelia-card-nav-btn {
+  color: #1e323a;
+}
+
+html:not([data-theme="dark"]) .mycelia-card-nav-count {
+  color: #283237;
 }
 
 html[data-theme="dark"] .mycelia-card-nav {

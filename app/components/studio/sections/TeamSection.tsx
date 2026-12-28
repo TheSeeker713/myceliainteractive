@@ -22,7 +22,7 @@ export function TeamContent() {
             </p>
             <a
               href={`mailto:${member.email}`}
-              className="mt-4 inline-block text-sm text-studio-text-muted hover:text-studio-accent transition-colors"
+              className="mt-2 inline-flex items-center min-h-11 text-sm text-studio-text-muted hover:text-studio-accent transition-colors"
             >
               {member.email}
             </a>
